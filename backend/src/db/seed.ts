@@ -11,7 +11,7 @@ function daysFromNowIso(days: number, hour = 19): string {
 }
 
 /**
- * Seeds default demo accounts and sample events when the database is empty.
+ * Seeds default demo accounts and sample events (priced in INR / Rs.) when empty.
  * Idempotent: safe to call on every server boot.
  */
 export async function seedDatabase(db: AppDatabase): Promise<void> {
@@ -34,73 +34,87 @@ export async function seedDatabase(db: AppDatabase): Promise<void> {
     const sampleEvents = [
       {
         eventCode: 'CON-2026-01',
-        name: 'Neon Horizons Live Tour',
-        venue: 'Madison Square Arena',
+        name: 'Indie Horizon & Symphony Live',
+        description:
+          'An open-air twilight concert blending contemporary indie headliners with a 28-piece live string ensemble under the Mumbai skyline.',
+        venue: 'Jio World Garden, Mumbai',
         category: 'concert',
-        dateTime: daysFromNowIso(5, 20),
-        ticketPrice: 89.5,
+        dateTime: daysFromNowIso(4, 14),
+        ticketPrice: 2499,
         seatsAvailable: 145,
-      },
-      {
-        eventCode: 'CONF-2026-02',
-        name: 'Global AI & Systems Summit',
-        venue: 'Moscone Convention Center',
-        category: 'conference',
-        dateTime: daysFromNowIso(12, 9),
-        ticketPrice: 249.0,
-        seatsAvailable: 320,
-      },
-      {
-        eventCode: 'SPT-2026-03',
-        name: 'Premier Champions Cup Final',
-        venue: 'MetLife National Stadium',
-        category: 'sports',
-        dateTime: daysFromNowIso(18, 17),
-        ticketPrice: 135.0,
-        seatsAvailable: 42,
       },
       {
         eventCode: 'THT-2026-04',
         name: 'The Glass Orchestra — Opening Night',
-        venue: 'Royal Lyric Theatre',
+        description:
+          'An intimate contemporary stage production featuring live chamber percussion, shadow choreography, and minimalist stagecraft.',
+        venue: 'Prithvi Theatre, Juhu, Mumbai',
         category: 'theatre',
-        dateTime: daysFromNowIso(8, 19),
-        ticketPrice: 110.0,
+        dateTime: daysFromNowIso(7, 13),
+        ticketPrice: 850,
         seatsAvailable: 0,
       },
       {
+        eventCode: 'CONF-2026-02',
+        name: 'India Systems & AI Engineering Summit',
+        description:
+          'Two full days of architecture deep-dives, distributed database talks, and hands-on workshops with principal engineers.',
+        venue: 'BIEC Convention Hall, Bengaluru',
+        category: 'conference',
+        dateTime: daysFromNowIso(11, 4),
+        ticketPrice: 4999,
+        seatsAvailable: 320,
+      },
+      {
+        eventCode: 'THT-2026-07',
+        name: 'Hamlet: A Modern Noir Adaptation',
+        description:
+          'Set in a rain-soaked newsroom, this bold 110-minute adaptation reimagines Shakespeare as a razor-sharp political thriller.',
+        venue: 'Ranga Shankara, JP Nagar, Bengaluru',
+        category: 'theatre',
+        dateTime: daysFromNowIso(14, 13),
+        ticketPrice: 650,
+        seatsAvailable: 14,
+      },
+      {
+        eventCode: 'SPT-2026-03',
+        name: 'Premier T20 Champions Cup Final',
+        description:
+          'Championship floodlit clash with reserved pavilion seating, fan zones, and live stadium entertainment.',
+        venue: 'Narendra Modi Stadium, Ahmedabad',
+        category: 'sports',
+        dateTime: daysFromNowIso(18, 14),
+        ticketPrice: 1750,
+        seatsAvailable: 42,
+      },
+      {
         eventCode: 'CON-2026-05',
-        name: 'Midnight Acoustic Sessions',
-        venue: 'Blue Note Jazz Hall',
+        name: 'Midnight Sufi & Acoustic Sessions',
+        description:
+          'Unplugged late-evening showcase celebrating classical fusion, acoustic guitars, and soulful qawwali traditions.',
+        venue: 'Siri Fort Auditorium, New Delhi',
         category: 'concert',
-        dateTime: daysFromNowIso(25, 21),
-        ticketPrice: 54.0,
+        dateTime: daysFromNowIso(24, 15),
+        ticketPrice: 1299,
         seatsAvailable: 75,
       },
       {
         eventCode: 'CONF-2026-06',
-        name: 'Frontend Craft & Design Con',
-        venue: 'Pier 27 Pavilion',
+        name: 'Craft & Product Design Conclave',
+        description:
+          'Design systems, typography, accessibility clinics, and portfolio reviews led by product designers from across Asia.',
+        venue: 'HICC Novotel, HITEC City, Hyderabad',
         category: 'conference',
-        dateTime: daysFromNowIso(34, 10),
-        ticketPrice: 175.0,
+        dateTime: daysFromNowIso(32, 5),
+        ticketPrice: 3499,
         seatsAvailable: 190,
-      },
-      {
-        eventCode: 'THT-2026-07',
-        name: 'Hamlet: Modern Noir',
-        venue: 'Grand Civic Playhouse',
-        category: 'theatre',
-        dateTime: daysFromNowIso(15, 19),
-        ticketPrice: 68.0,
-        seatsAvailable: 88,
       },
     ];
 
     const insertEvent = db.raw.prepare(
       `INSERT INTO events (
-        id, event_code, name, venue, category, date_time, ticket_price, seats_available, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        id, event_code, name, description, venue, category, date_time, ticket_price, seats_available, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
 
     for (const ev of sampleEvents) {
@@ -108,6 +122,7 @@ export async function seedDatabase(db: AppDatabase): Promise<void> {
         uuidv4(),
         ev.eventCode,
         ev.name,
+        ev.description,
         ev.venue,
         ev.category,
         ev.dateTime,
@@ -134,4 +149,3 @@ if (require.main === module) {
       process.exit(1);
     });
 }
-

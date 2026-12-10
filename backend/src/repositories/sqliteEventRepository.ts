@@ -7,6 +7,7 @@ interface EventRow {
   id: string;
   event_code: string;
   name: string;
+  description: string;
   venue: string;
   category: string;
   date_time: string;
@@ -24,6 +25,7 @@ export class SqliteEventRepository implements IEventRepository {
       id: row.id,
       eventCode: row.event_code,
       name: row.name,
+      description: row.description ?? '',
       venue: row.venue,
       category: row.category,
       dateTime: row.date_time,
@@ -38,13 +40,14 @@ export class SqliteEventRepository implements IEventRepository {
     this.db.raw
       .prepare(
         `INSERT INTO events (
-          id, event_code, name, venue, category, date_time, ticket_price, seats_available, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          id, event_code, name, description, venue, category, date_time, ticket_price, seats_available, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         event.id,
         event.eventCode,
         event.name,
+        event.description,
         event.venue,
         event.category,
         event.dateTime,
@@ -139,13 +142,14 @@ export class SqliteEventRepository implements IEventRepository {
     this.db.raw
       .prepare(
         `UPDATE events
-         SET event_code = ?, name = ?, venue = ?, category = ?, date_time = ?,
+         SET event_code = ?, name = ?, description = ?, venue = ?, category = ?, date_time = ?,
              ticket_price = ?, seats_available = ?, updated_at = ?
          WHERE id = ?`
       )
       .run(
         event.eventCode,
         event.name,
+        event.description,
         event.venue,
         event.category,
         event.dateTime,

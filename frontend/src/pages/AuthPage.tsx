@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarCheck2, Shield, Sparkles, Ticket } from 'lucide-react';
+import { Calendar, CheckCircle2, MapPin, Ticket } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface AuthPageProps {
@@ -25,14 +25,18 @@ export function AuthPage({ onNotify }: AuthPageProps) {
     try {
       if (mode === 'login') {
         await login(email, password);
-        onNotify('success', 'Welcome back to EventPulse!');
+        onNotify('success', 'Signed in to EventPulse Box Office');
       } else {
-        await register(name, email, password, showAdminCode && adminCode.trim() ? adminCode.trim() : undefined);
-        onNotify('success', 'Account created! You are now signed in.');
+        await register(
+          name,
+          email,
+          password,
+          showAdminCode && adminCode.trim() ? adminCode.trim() : undefined
+        );
+        onNotify('success', 'Account created! Welcome to EventPulse.');
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Authentication failed';
-      setError(msg);
+      setError(err instanceof Error ? err.message : 'Authentication failed');
     } finally {
       setSubmitting(false);
     }
@@ -46,69 +50,91 @@ export function AuthPage({ onNotify }: AuthPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col lg:flex-row">
-      {/* Left Hero Panel */}
-      <div className="relative flex-1 overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 p-8 sm:p-12 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800/80">
-        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-violet-600/15 blur-3xl pointer-events-none" />
-
-        <div className="relative flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/30">
-            <Ticket className="h-6 w-6 text-white" />
+    <div className="min-h-screen bg-[#F6F4EF] flex flex-col lg:flex-row">
+      {/* Left Editorial Poster & Ticket Showcase Panel */}
+      <div className="flex-1 bg-[#141413] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-800">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D9381E]">
+            <Ticket className="h-5 w-5 text-white" />
           </div>
-          <span className="text-2xl font-extrabold tracking-tight text-white">EventPulse</span>
-        </div>
-
-        <div className="relative my-10 lg:my-0 max-w-xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            Live Concerts · Conferences · Sports · Theatre
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
-            Reserve seats to unforgettable live experiences.
-          </h1>
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            Discover upcoming shows, filter by venue, date, or budget, lock in instant ticket
-            confirmations, and manage your bookings effortlessly.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <CalendarCheck2 className="h-5 w-5 text-emerald-400 mb-2" />
-              <h3 className="text-sm font-bold text-white">Real-Time Seat Inventory</h3>
-              <p className="text-xs text-slate-400 mt-1">
-                Atomic ticket reservations with instant price calculation and zero overbooking.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <Shield className="h-5 w-5 text-amber-400 mb-2" />
-              <h3 className="text-sm font-bold text-white">Flexible Cancellations</h3>
-              <p className="text-xs text-slate-400 mt-1">
-                Cancel anytime before an event begins and immediately release seats back.
-              </p>
-            </div>
+          <div>
+            <span className="font-display text-xl font-bold tracking-tight">EventPulse</span>
+            <span className="ml-2 font-mono-code text-[10px] uppercase tracking-widest text-stone-400">
+              Box Office
+            </span>
           </div>
         </div>
 
-        <p className="relative text-xs text-slate-500">
-          Built with TypeScript, Express, SQLite, React, and Tailwind CSS.
+        <div className="my-10 lg:my-0 max-w-xl space-y-8">
+          <div className="space-y-4">
+            <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[#FF785A]">
+              Concerts · Summits · Stadium Sports · Theatre
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+              Front-row seats to India&apos;s finest live shows.
+            </h1>
+            <p className="text-base text-stone-300 leading-relaxed max-w-lg">
+              Browse verified upcoming events, filter by city or Rs. budget, receive instant
+              scannable E-Tickets, and cancel anytime before curtain call.
+            </p>
+          </div>
+
+          {/* Authentic Perforated Sample Ticket Stub */}
+          <div className="rounded-2xl bg-[#FAF8F4] text-[#141413] p-5 shadow-2xl max-w-md border border-stone-700/40">
+            <div className="flex items-center justify-between text-[11px] font-mono-code uppercase tracking-wider text-stone-500">
+              <span>Sample Pass · CON-2026-01</span>
+              <span className="rounded bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800">
+                Instant E-Ticket
+              </span>
+            </div>
+            <h2 className="mt-2 font-display text-lg font-bold">
+              Indie Horizon &amp; Symphony Live
+            </h2>
+            <div className="mt-2 flex flex-wrap gap-4 text-xs text-stone-600">
+              <span className="inline-flex items-center gap-1">
+                <Calendar className="h-3.5 w-3.5 text-[#D9381E]" />
+                Mumbai Skyline Stage
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5 text-[#D9381E]" />
+                Jio World Garden
+              </span>
+            </div>
+            <div className="my-3.5 border-t border-dashed border-stone-300" />
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
+                  Ticket Fare
+                </p>
+                <p className="font-display text-xl font-bold text-[#141413]">Rs. 2,499</p>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-700">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                Zero Convenience Fee
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs text-stone-500 font-mono-code">
+          Verified Real-Time Inventory · All Payments in INR (Rs.)
         </p>
       </div>
 
-      {/* Right Auth Form Panel */}
+      {/* Right Crisp Paper Auth Form */}
       <div className="flex w-full lg:w-[500px] items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md space-y-6">
-          <div className="flex rounded-xl border border-slate-800 bg-slate-900/80 p-1">
+        <div className="w-full max-w-md space-y-5">
+          <div className="flex rounded-xl border border-[#E5E1D8] bg-white p-1 shadow-xs">
             <button
               type="button"
               onClick={() => {
                 setMode('login');
                 setError(null);
               }}
-              className={`flex-1 rounded-lg py-2 text-sm font-semibold transition-all cursor-pointer ${
+              className={`flex-1 rounded-lg py-2 text-sm font-semibold transition-colors cursor-pointer ${
                 mode === 'login'
-                  ? 'bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#141413] text-white'
+                  : 'text-stone-600 hover:text-[#141413]'
               }`}
             >
               Sign In
@@ -119,10 +145,10 @@ export function AuthPage({ onNotify }: AuthPageProps) {
                 setMode('register');
                 setError(null);
               }}
-              className={`flex-1 rounded-lg py-2 text-sm font-semibold transition-all cursor-pointer ${
+              className={`flex-1 rounded-lg py-2 text-sm font-semibold transition-colors cursor-pointer ${
                 mode === 'register'
-                  ? 'bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#141413] text-white'
+                  : 'text-stone-600 hover:text-[#141413]'
               }`}
             >
               Create Account
@@ -131,22 +157,22 @@ export function AuthPage({ onNotify }: AuthPageProps) {
 
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 shadow-2xl space-y-4"
+            className="rounded-2xl border border-[#E5E1D8] bg-white p-6 sm:p-7 shadow-[0_4px_20px_rgba(20,20,19,0.05)] space-y-4"
           >
             <div>
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="font-display text-xl font-bold text-[#141413]">
                 {mode === 'login' ? 'Sign in to your account' : 'Create your account'}
               </h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-stone-500 mt-1">
                 {mode === 'login'
-                  ? 'Enter your credentials to browse and book upcoming events.'
-                  : 'Join EventPulse to book tickets and track your reservations.'}
+                  ? 'Access upcoming events, saved shows, and your E-Tickets.'
+                  : 'Register in seconds to reserve seats and manage bookings.'}
               </p>
             </div>
 
             {mode === 'register' && (
               <div>
-                <label htmlFor="auth-name" className="block text-xs font-medium text-slate-300 mb-1">
+                <label htmlFor="auth-name" className="block text-xs font-semibold text-stone-700 mb-1">
                   Full Name
                 </label>
                 <input
@@ -156,13 +182,13 @@ export function AuthPage({ onNotify }: AuthPageProps) {
                   placeholder="Alex Rivera"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-stone-400 focus:border-[#141413] focus:bg-white focus:outline-none"
                 />
               </div>
             )}
 
             <div>
-              <label htmlFor="auth-email" className="block text-xs font-medium text-slate-300 mb-1">
+              <label htmlFor="auth-email" className="block text-xs font-semibold text-stone-700 mb-1">
                 Email Address
               </label>
               <input
@@ -172,14 +198,14 @@ export function AuthPage({ onNotify }: AuthPageProps) {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-stone-400 focus:border-[#141413] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium text-slate-300 mb-1"
+                className="block text-xs font-semibold text-stone-700 mb-1"
               >
                 Password
               </label>
@@ -191,18 +217,18 @@ export function AuthPage({ onNotify }: AuthPageProps) {
                 placeholder="At least 6 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-stone-400 focus:border-[#141413] focus:bg-white focus:outline-none"
               />
             </div>
 
             {mode === 'register' && (
               <div className="pt-1">
-                <label className="inline-flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-stone-600 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={showAdminCode}
                     onChange={(e) => setShowAdminCode(e.target.checked)}
-                    className="rounded border-slate-600 bg-slate-900 text-indigo-500"
+                    className="rounded border-stone-300 text-[#D9381E]"
                   />
                   Register with an Admin Invite Code
                 </label>
@@ -212,7 +238,7 @@ export function AuthPage({ onNotify }: AuthPageProps) {
                     placeholder="Admin invite code"
                     value={adminCode}
                     onChange={(e) => setAdminCode(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#141413] placeholder:text-stone-400 focus:border-[#141413] focus:bg-white focus:outline-none"
                   />
                 )}
               </div>
@@ -221,7 +247,7 @@ export function AuthPage({ onNotify }: AuthPageProps) {
             {error && (
               <div
                 role="alert"
-                className="rounded-xl bg-rose-500/15 border border-rose-500/30 px-3.5 py-2.5 text-sm text-rose-300"
+                className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-sm text-rose-800"
               >
                 {error}
               </div>
@@ -230,7 +256,7 @@ export function AuthPage({ onNotify }: AuthPageProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:bg-indigo-500 disabled:opacity-50 transition-colors cursor-pointer"
+              className="w-full rounded-xl bg-[#D9381E] py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#B82D16] disabled:opacity-50 transition-colors cursor-pointer"
             >
               {submitting
                 ? 'Please wait...'
@@ -240,26 +266,26 @@ export function AuthPage({ onNotify }: AuthPageProps) {
             </button>
           </form>
 
-          <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-4 space-y-2.5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Quick Demo Credentials
+          <div className="rounded-2xl border border-[#E5E1D8] bg-white p-4 space-y-2.5">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              Quick Demo Access
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => quickFillDemo('alex@eventpulse.com', 'User@123')}
-                className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-left hover:border-indigo-500/50 transition-colors cursor-pointer"
+                className="rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] px-3 py-2 text-left hover:border-[#141413] transition-colors cursor-pointer"
               >
-                <p className="text-xs font-bold text-white">Demo User</p>
-                <p className="text-[11px] text-slate-400 truncate">alex@eventpulse.com</p>
+                <p className="text-xs font-bold text-[#141413]">Demo User</p>
+                <p className="text-[11px] text-stone-500 truncate">alex@eventpulse.com</p>
               </button>
               <button
                 type="button"
                 onClick={() => quickFillDemo('admin@eventpulse.com', 'Admin@123')}
-                className="rounded-xl border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-left hover:border-amber-400/60 transition-colors cursor-pointer"
+                className="rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 text-left hover:border-amber-500 transition-colors cursor-pointer"
               >
-                <p className="text-xs font-bold text-amber-300">Demo Admin</p>
-                <p className="text-[11px] text-slate-400 truncate">admin@eventpulse.com</p>
+                <p className="text-xs font-bold text-amber-900">Demo Admin</p>
+                <p className="text-[11px] text-amber-800/80 truncate">admin@eventpulse.com</p>
               </button>
             </div>
           </div>
@@ -268,4 +294,3 @@ export function AuthPage({ onNotify }: AuthPageProps) {
     </div>
   );
 }
-

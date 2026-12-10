@@ -1,59 +1,84 @@
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
+  const hasFraction = !Number.isInteger(amount);
+  const formatted = new Intl.NumberFormat('en-IN', {
+    minimumFractionDigits: hasFraction ? 2 : 0,
+    maximumFractionDigits: 2,
   }).format(amount);
+  return `Rs. ${formatted}`;
 }
 
 export function formatEventDate(isoString: string): string {
   const date = new Date(isoString);
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('en-IN', {
     weekday: 'short',
-    month: 'short',
     day: 'numeric',
+    month: 'short',
     year: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
   }).format(date);
 }
 
+export function getCalendarParts(isoString: string): { month: string; day: string; time: string } {
+  const date = new Date(isoString);
+  return {
+    month: new Intl.DateTimeFormat('en-IN', { month: 'short' }).format(date).toUpperCase(),
+    day: new Intl.DateTimeFormat('en-IN', { day: '2-digit' }).format(date),
+    time: new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' }).format(date),
+  };
+}
+
 export function isPastEvent(isoString: string): boolean {
   return new Date(isoString).getTime() <= Date.now();
 }
 
-export const CATEGORY_STYLES: Record<
-  string,
-  { badge: string; accent: string; label: string }
-> = {
+export interface CategoryTheme {
+  label: string;
+  pill: string;
+  stripBg: string;
+  stripInk: string;
+  accentHex: string;
+}
+
+export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   concert: {
-    badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
-    accent: 'from-violet-600/30 via-fuchsia-600/20 to-slate-900',
     label: 'Concert',
+    pill: 'bg-rose-50 text-rose-800 border-rose-200',
+    stripBg: 'bg-[#FFF3F0]',
+    stripInk: 'text-[#B91C1C]',
+    accentHex: '#D9381E',
   },
   conference: {
-    badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-    accent: 'from-sky-600/30 via-cyan-600/20 to-slate-900',
     label: 'Conference',
+    pill: 'bg-blue-50 text-blue-800 border-blue-200',
+    stripBg: 'bg-[#EFF6FF]',
+    stripInk: 'text-[#1D4ED8]',
+    accentHex: '#1D4ED8',
   },
   sports: {
-    badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-    accent: 'from-emerald-600/30 via-teal-600/20 to-slate-900',
     label: 'Sports',
+    pill: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    stripBg: 'bg-[#ECFDF5]',
+    stripInk: 'text-[#047857]',
+    accentHex: '#047857',
   },
   theatre: {
-    badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-    accent: 'from-amber-600/30 via-orange-600/20 to-slate-900',
     label: 'Theatre',
+    pill: 'bg-amber-50 text-amber-900 border-amber-200',
+    stripBg: 'bg-[#FEF9E7]',
+    stripInk: 'text-[#92400E]',
+    accentHex: '#B45309',
   },
 };
 
-export function getCategoryStyle(category: string) {
+export function getCategoryStyle(category: string): CategoryTheme {
   return (
-    CATEGORY_STYLES[category.toLowerCase()] ?? {
-      badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
-      accent: 'from-indigo-600/30 via-slate-800 to-slate-900',
+    CATEGORY_THEMES[category.toLowerCase()] ?? {
       label: category.charAt(0).toUpperCase() + category.slice(1),
+      pill: 'bg-stone-100 text-stone-800 border-stone-300',
+      stripBg: 'bg-stone-100',
+      stripInk: 'text-stone-800',
+      accentHex: '#44403C',
     }
   );
 }
-

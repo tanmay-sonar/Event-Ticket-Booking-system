@@ -17,6 +17,7 @@ export interface EventItem {
   id: string;
   eventCode: string;
   name: string;
+  description: string;
   venue: string;
   category: string;
   dateTime: string;
@@ -29,6 +30,7 @@ export interface EventItem {
 export interface EventFormInput {
   eventCode: string;
   name: string;
+  description?: string;
   venue: string;
   category: string;
   dateTime: string;

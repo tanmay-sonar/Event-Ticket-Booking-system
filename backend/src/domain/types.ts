@@ -39,6 +39,7 @@ export interface Event {
   id: string;
   eventCode: string;
   name: string;
+  description: string;
   venue: string;
   category: string;
   dateTime: string;
@@ -51,6 +52,7 @@ export interface Event {
 export interface CreateEventInput {
   eventCode: string;
   name: string;
+  description?: string;
   venue: string;
   category: string;
   dateTime: string;

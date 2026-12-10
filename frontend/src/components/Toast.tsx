@@ -1,4 +1,4 @@
-import { CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, X } from 'lucide-react';
 
 export interface ToastMessage {
   id: string;
@@ -20,23 +20,23 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
         <div
           key={toast.id}
           role="status"
-          className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl backdrop-blur-md transition-all ${
+          className={`pointer-events-auto flex items-start gap-3 rounded-xl border bg-white px-4 py-3.5 shadow-[0_12px_32px_rgba(20,20,19,0.12)] transition-all ${
             toast.type === 'success'
-              ? 'bg-emerald-950/90 border-emerald-500/40 text-emerald-100'
-              : 'bg-rose-950/90 border-rose-500/40 text-rose-100'
+              ? 'border-emerald-300 border-l-4 border-l-emerald-600 text-[#141413]'
+              : 'border-rose-300 border-l-4 border-l-[#D9381E] text-[#141413]'
           }`}
         >
           {toast.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
           ) : (
-            <AlertCircle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
+            <AlertCircle className="h-5 w-5 text-[#D9381E] shrink-0 mt-0.5" />
           )}
-          <p className="text-sm font-medium flex-1">{toast.message}</p>
+          <p className="text-sm font-medium flex-1 leading-snug">{toast.message}</p>
           <button
             type="button"
             onClick={() => onDismiss(toast.id)}
             aria-label="Dismiss notification"
-            className="text-slate-400 hover:text-white transition-colors"
+            className="text-stone-400 hover:text-[#141413] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -45,4 +45,3 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
     </div>
   );
 }
-

@@ -1,7 +1,7 @@
 # Test Report — EventPulse Event Ticket Booking System
 
 **Date:** December 10, 2026  
-**Result:** **ALL SUITES PASSED (37/37 automated tests + E2E browser verification)**
+**Result:** **ALL SUITES PASSED (38/38 automated tests + E2E browser verification)**
 
 ---
 
@@ -69,12 +69,13 @@
 
 - **Runner:** Vitest `v2.1.9` + React Testing Library + `jsdom`
 - **Command:** `cd frontend && npm test`
-- **Result:** **1 test file passed, 8 tests passed (0 failed, 0 skipped)** in `8.63s`
+- **Result:** **1 test file passed, 9 tests passed (0 failed, 0 skipped)** in `10.26s`
 
 ### Component Tests Covered (`tests/components.test.tsx`)
-- `EventCard`: Book button enabled & click callback on available upcoming events; disabled (`Sold Out`) when `seatsAvailable === 0`; disabled (`Event Started`) when `dateTime` is in the past; Admin action buttons (`Add Seats`, `Edit`, `Delete`) shown only for admin users.
-- `BookTicketsModal`: Ticket stepper updates quantity and live total price (`$50.00` → `$150.00`) and invokes `onConfirm(3)` on submission.
-- `BookingCard`: Displays `Cancel Booking` for confirmed upcoming bookings and hides it for cancelled or past-event bookings.
+- `EventCard`: Book button enabled & click callback on available upcoming events; `Rs.` price formatting; Save bookmark & Details modal callbacks; disabled (`Sold Out`) when `seatsAvailable === 0`; disabled (`Event Started`) when `dateTime` is in the past; Admin action buttons (`Add Seats`, `Edit`, `Delete`) shown only for admin users.
+- `BookTicketsModal`: Ticket stepper updates quantity and `Rs.` total payable (`Rs. 1,500` → `Rs. 4,500`) and invokes `onConfirm(3)` on submission.
+- `BookingCard`: Displays `View E-Ticket` and `Cancel Booking` for confirmed upcoming bookings; hides `Cancel Booking` for cancelled or past-event bookings.
+- `TicketPassModal`: Renders printable digital E-Ticket pass with attendee name, `Rs. 3,000` paid, QR verification seal, and `Print / Save Pass` button.
 - `AuthPage`: Switches between Sign In and Create Account views and populates demo credentials.
 
 ---
@@ -82,5 +83,6 @@
 ## 3. Production Builds & End-to-End Verification
 
 - **Backend TypeScript build (`cd backend && npm run build`):** Passed with exit code `0`.
-- **Frontend TypeScript + Vite build (`cd frontend && npm run build`):** Passed with exit code `0` (`dist/assets/index-Che3vBR9.js`, `dist/assets/index-BqenB6n9.css`).
-- **Live Headless Browser E2E Verification (`http://localhost:5173`):** Passed with `0` console errors and `0` page errors across Sign In, Event Dashboard, Ticket Booking, My Bookings, Cancellation, and Admin Dashboard views.
+- **Frontend TypeScript + Vite build (`cd frontend && npm run build`):** Passed with exit code `0` (`dist/assets/index-eoPqfZVM.js`, `dist/assets/index-D0hrtWVD.css`).
+- **Live Headless Browser E2E Verification (`http://localhost:5173`):** Passed with `0` console errors and `0` page errors across Sign In, Event Dashboard, `Rs.` Ticket Checkout, My Bookings, Digital E-Ticket Pass, Cancellation, and Admin Operational Dashboard views.
+

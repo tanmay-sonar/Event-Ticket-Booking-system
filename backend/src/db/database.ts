@@ -36,6 +36,7 @@ export class AppDatabase {
         id TEXT PRIMARY KEY,
         event_code TEXT NOT NULL UNIQUE,
         name TEXT NOT NULL,
+        description TEXT NOT NULL DEFAULT '',
         venue TEXT NOT NULL,
         category TEXT NOT NULL,
         date_time TEXT NOT NULL,
@@ -62,6 +63,12 @@ export class AppDatabase {
       CREATE INDEX IF NOT EXISTS idx_bookings_user_id ON bookings(user_id);
       CREATE INDEX IF NOT EXISTS idx_bookings_event_id ON bookings(event_id);
     `);
+
+    // Safe schema migration for existing SQLite files created before description column
+    const cols = this.raw.prepare('PRAGMA table_info(events)').all() as Array<{ name: string }>;
+    if (!cols.some((c) => c.name === 'description')) {
+      this.raw.exec("ALTER TABLE events ADD COLUMN description TEXT NOT NULL DEFAULT '';");
+    }
   }
 
   /**

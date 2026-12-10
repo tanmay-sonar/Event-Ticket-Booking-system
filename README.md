@@ -36,11 +36,13 @@ A full-stack **Event Ticket Booking System** built with **Test-Driven Developmen
 - **Owner-Only Cancellation:** Only the user who created a booking can cancel it, and only before the event starts. Cancelling marks the booking `cancelled`, restores its tickets to `seatsAvailable`, and cannot be performed twice.
 
 ### Modern React + Tailwind SPA
-- Responsive Sign In / Registration experience with quick demo credential buttons.
-- Upcoming Events Dashboard with real-time search & filtering by name/code, venue, category, price range, and date range.
-- Interactive Ticket Booking modal with live total price calculation. Book button automatically disables as **Sold Out** or **Event Started** when appropriate.
-- **My Bookings** view showing reservation history, active ticket stats, and one-click cancellation for eligible bookings.
-- Inline Admin UI for creating, editing, deleting events, and adding seats.
+- Crisp editorial Box-Office UI with warm paper surfaces, tear-off date blocks, category visual themes, and all pricing in **Indian Rupees (`Rs.`)**.
+- Responsive Sign In / Registration experience with quick demo credential buttons and sample ticket preview.
+- Upcoming Events Dashboard with category pill tabs, **Saved Watchlist** bookmarking, sorting (`Soonest Date`, `Price Low → High`, `Price High → Low`, `Most Seats`), and multi-criteria search/filters (name/code, venue, `Min/Max Rs.`, date range).
+- **Event Detail Modal** with full event description, copyable event code, capacity status, and direct booking CTA.
+- Interactive Box-Office Checkout modal with quick-pick ticket chips (`1`, `2`, `4`, `6`), itemized `Rs.` breakdown, and automatic **Sold Out** / **Event Started** button disabling.
+- **My Bookings** view with status filter tabs (`All`, `Upcoming`, `Cancelled`), search, cancellation before showtime, and a printable perforated **Digital E-Ticket Pass** with QR verification seal.
+- **Admin Console & Inventory Strip** displaying live capacity, low-stock, and sold-out alerts alongside event CRUD and quick seat restocking (`+10`, `+25`, `+50`, `+100` presets).
 
 ---
 
@@ -134,6 +136,9 @@ To register a new Admin account via `POST /api/auth/register` or the UI checkbox
 ### My Bookings & Cancellation
 ![My Bookings](docs/screenshots/04-my-bookings.png)
 
+### Printable Digital E-Ticket Pass
+![E-Ticket Pass](docs/screenshots/06-e-ticket-pass.png)
+
 ### Admin Dashboard & Inventory Controls
 ![Admin Dashboard](docs/screenshots/05-admin-dashboard.png)
 
@@ -170,3 +175,4 @@ Full results and per-file coverage metrics are documented in [TEST_REPORT.md](TE
 
 ### Reflection on AI Impact
 Using AI in a structured TDD loop accelerated boilerplate and test authoring significantly while keeping correctness anchored by real assertions and disk-backed integration tests. Reviewing AI-generated code and verifying every endpoint, edge case, and UI screen in a real browser caught subtle UX issues (such as toast stacking and URL route persistence across sign-out) before final delivery.
+

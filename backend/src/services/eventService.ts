@@ -32,6 +32,7 @@ export class EventService {
     const event: Event = {
       id: uuidv4(),
       ...validated,
+      description: validated.description ?? '',
       createdAt: now,
       updatedAt: now,
     };
@@ -74,6 +75,7 @@ export class EventService {
     const merged: CreateEventInput = {
       eventCode: input.eventCode ?? existing.eventCode,
       name: input.name ?? existing.name,
+      description: input.description ?? existing.description,
       venue: input.venue ?? existing.venue,
       category: input.category ?? existing.category,
       dateTime: input.dateTime ?? existing.dateTime,
@@ -91,6 +93,7 @@ export class EventService {
     const updated: Event = {
       ...existing,
       ...validated,
+      description: validated.description ?? existing.description,
       updatedAt: new Date().toISOString(),
     };
 
@@ -126,6 +129,7 @@ export class EventService {
   private validateEventFields(input: CreateEventInput): CreateEventInput {
     const eventCode = requireNonEmptyString(input.eventCode, 'Event code');
     const name = requireNonEmptyString(input.name, 'Event name');
+    const description = typeof input.description === 'string' ? input.description.trim() : '';
     const venue = requireNonEmptyString(input.venue, 'Venue');
     const category = requireNonEmptyString(input.category, 'Category').toLowerCase();
     const dateTime = requireIsoDate(input.dateTime, 'dateTime');
@@ -143,6 +147,7 @@ export class EventService {
     return {
       eventCode,
       name,
+      description,
       venue,
       category,
       dateTime,
