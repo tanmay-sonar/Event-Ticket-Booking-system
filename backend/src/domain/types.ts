@@ -34,3 +34,40 @@ export interface LoginInput {
   email: string;
   password: string;
 }
+
+export interface Event {
+  id: string;
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+  seatsAvailable: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateEventInput {
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+  seatsAvailable: number;
+}
+
+export type UpdateEventInput = Partial<CreateEventInput>;
+
+export interface EventSearchFilters {
+  name?: string;
+  venue?: string;
+  category?: string;
+  startDate?: string;
+  endDate?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  includePast?: boolean;
+}
+
