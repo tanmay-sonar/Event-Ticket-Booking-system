@@ -95,6 +95,23 @@ export class EventService {
     }
   }
 
+  public addSeats(id: string, rawSeats: unknown): Event {
+    if (typeof rawSeats !== 'number' || !Number.isInteger(rawSeats) || rawSeats < 1) {
+      throw new ValidationError('Seats to add must be a whole number of at least 1');
+    }
+
+    const existing = this.eventRepo.findById(id);
+    if (!existing) {
+      throw new NotFoundError(`Event '${id}' not found`);
+    }
+
+    return this.eventRepo.updateSeats(
+      existing.id,
+      existing.seatsAvailable + rawSeats,
+      new Date().toISOString()
+    );
+  }
+
   private validateEventFields(input: CreateEventInput): CreateEventInput {
     const eventCode = typeof input.eventCode === 'string' ? input.eventCode.trim() : '';
     const name = typeof input.name === 'string' ? input.name.trim() : '';

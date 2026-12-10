@@ -71,3 +71,30 @@ export interface EventSearchFilters {
   includePast?: boolean;
 }
 
+export type BookingStatus = 'confirmed' | 'cancelled';
+
+export interface Booking {
+  id: string;
+  userId: string;
+  eventId: string;
+  tickets: number;
+  totalPrice: number;
+  bookedAt: string;
+  status: BookingStatus;
+}
+
+export interface BookingEventSummary {
+  id: string;
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+}
+
+export interface BookingWithEvent extends Booking {
+  event: BookingEventSummary;
+}
+
+

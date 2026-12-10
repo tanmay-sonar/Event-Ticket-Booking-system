@@ -1,4 +1,8 @@
-import { Event, EventSearchFilters, User } from '../domain/types';
+import { Booking, BookingStatus, BookingWithEvent, Event, EventSearchFilters, User } from '../domain/types';
+
+export interface ITransactionRunner {
+  transaction<T>(work: () => T): T;
+}
 
 export interface IUserRepository {
   findByEmail(email: string): User | null;
@@ -17,4 +21,12 @@ export interface IEventRepository {
   delete(id: string): boolean;
   updateSeats(id: string, newSeatsAvailable: number, updatedAt: string): Event;
 }
+
+export interface IBookingRepository {
+  create(booking: Booking): Booking;
+  findById(id: string): Booking | null;
+  findByUserIdWithEvents(userId: string): BookingWithEvent[];
+  updateStatus(id: string, status: BookingStatus): Booking;
+}
+
 
