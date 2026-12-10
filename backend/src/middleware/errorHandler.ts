@@ -21,3 +21,4 @@ export function errorHandler(
   console.error('Unhandled API error:', err);
   res.status(500).json({ error: 'Internal server error' });
 }
+

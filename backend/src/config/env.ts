@@ -21,3 +21,4 @@ export function getConfig(): AppConfig {
     adminInviteCode: process.env.ADMIN_INVITE_CODE ?? 'EVENTHUB-ADMIN-2026',
   };
 }
+

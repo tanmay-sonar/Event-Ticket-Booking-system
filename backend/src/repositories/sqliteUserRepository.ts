@@ -56,3 +56,4 @@ export class SqliteUserRepository implements IUserRepository {
     return user;
   }
 }
+

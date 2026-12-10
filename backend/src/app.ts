@@ -30,7 +30,7 @@ export function createApp(db: AppDatabase, customConfig?: Partial<AppConfig>): E
   const bookingRepo = new SqliteBookingRepository(db);
 
   const authService = new AuthService(userRepo, config);
-  const eventService = new EventService(eventRepo);
+  const eventService = new EventService(eventRepo, db);
   const bookingService = new BookingService(bookingRepo, eventRepo, db);
   const authenticate = createAuthenticateMiddleware(config.jwtSecret);
 

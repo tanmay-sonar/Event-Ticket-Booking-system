@@ -6,6 +6,7 @@ import {
   ValidationError,
 } from '../domain/errors';
 import { Booking, BookingWithEvent } from '../domain/types';
+import { requirePositiveWholeNumber, roundCurrency } from '../domain/validators';
 import {
   IBookingRepository,
   IEventRepository,
@@ -20,9 +21,7 @@ export class BookingService {
   ) {}
 
   public bookTickets(userId: string, eventId: string, rawTickets: unknown): Booking {
-    if (typeof rawTickets !== 'number' || !Number.isInteger(rawTickets) || rawTickets < 1) {
-      throw new ValidationError('Number of tickets must be a whole number of at least 1');
-    }
+    const tickets = requirePositiveWholeNumber(rawTickets, 'Number of tickets');
 
     return this.txRunner.transaction(() => {
       const event = this.eventRepo.findById(eventId);
@@ -34,21 +33,21 @@ export class BookingService {
         throw new ValidationError('Cannot book tickets for a past or already started event');
       }
 
-      if (rawTickets > event.seatsAvailable) {
+      if (tickets > event.seatsAvailable) {
         throw new ValidationError(
-          `Requested ${rawTickets} ticket(s), but only ${event.seatsAvailable} seat(s) available`
+          `Requested ${tickets} ticket(s), but only ${event.seatsAvailable} seat(s) available`
         );
       }
 
       const now = new Date().toISOString();
-      this.eventRepo.updateSeats(event.id, event.seatsAvailable - rawTickets, now);
+      this.eventRepo.updateSeats(event.id, event.seatsAvailable - tickets, now);
 
       const booking: Booking = {
         id: uuidv4(),
         userId,
         eventId: event.id,
-        tickets: rawTickets,
-        totalPrice: Math.round(event.ticketPrice * rawTickets * 100) / 100,
+        tickets,
+        totalPrice: roundCurrency(event.ticketPrice * tickets),
         bookedAt: now,
         status: 'confirmed',
       };

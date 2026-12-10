@@ -42,3 +42,4 @@ export function requireAdmin(req: AuthenticatedRequest, _res: Response, next: Ne
   }
   next();
 }
+

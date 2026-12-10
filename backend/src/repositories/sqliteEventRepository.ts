@@ -173,3 +173,4 @@ export class SqliteEventRepository implements IEventRepository {
     return updated;
   }
 }
+

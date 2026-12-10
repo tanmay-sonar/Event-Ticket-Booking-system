@@ -6,10 +6,19 @@ import {
   EventSearchFilters,
   UpdateEventInput,
 } from '../domain/types';
-import { IEventRepository } from '../repositories/interfaces';
+import {
+  requireIsoDate,
+  requireNonEmptyString,
+  requirePositiveWholeNumber,
+  roundCurrency,
+} from '../domain/validators';
+import { IEventRepository, ITransactionRunner } from '../repositories/interfaces';
 
 export class EventService {
-  constructor(private readonly eventRepo: IEventRepository) {}
+  constructor(
+    private readonly eventRepo: IEventRepository,
+    private readonly txRunner?: ITransactionRunner
+  ) {}
 
   public createEvent(input: CreateEventInput): Event {
     const validated = this.validateEventFields(input);
@@ -41,10 +50,10 @@ export class EventService {
     const normalized: EventSearchFilters = { ...filters };
 
     if (normalized.startDate) {
-      normalized.startDate = this.parseIsoDate(normalized.startDate, 'startDate');
+      normalized.startDate = requireIsoDate(normalized.startDate, 'startDate');
     }
     if (normalized.endDate) {
-      normalized.endDate = this.parseIsoDate(normalized.endDate, 'endDate');
+      normalized.endDate = requireIsoDate(normalized.endDate, 'endDate');
     }
     if (normalized.minPrice !== undefined && (!Number.isFinite(normalized.minPrice) || normalized.minPrice < 0)) {
       throw new ValidationError('minPrice must be a non-negative number');
@@ -96,42 +105,30 @@ export class EventService {
   }
 
   public addSeats(id: string, rawSeats: unknown): Event {
-    if (typeof rawSeats !== 'number' || !Number.isInteger(rawSeats) || rawSeats < 1) {
-      throw new ValidationError('Seats to add must be a whole number of at least 1');
-    }
+    const seats = requirePositiveWholeNumber(rawSeats, 'Seats to add');
 
-    const existing = this.eventRepo.findById(id);
-    if (!existing) {
-      throw new NotFoundError(`Event '${id}' not found`);
-    }
+    const execute = (): Event => {
+      const existing = this.eventRepo.findById(id);
+      if (!existing) {
+        throw new NotFoundError(`Event '${id}' not found`);
+      }
 
-    return this.eventRepo.updateSeats(
-      existing.id,
-      existing.seatsAvailable + rawSeats,
-      new Date().toISOString()
-    );
+      return this.eventRepo.updateSeats(
+        existing.id,
+        existing.seatsAvailable + seats,
+        new Date().toISOString()
+      );
+    };
+
+    return this.txRunner ? this.txRunner.transaction(execute) : execute();
   }
 
   private validateEventFields(input: CreateEventInput): CreateEventInput {
-    const eventCode = typeof input.eventCode === 'string' ? input.eventCode.trim() : '';
-    const name = typeof input.name === 'string' ? input.name.trim() : '';
-    const venue = typeof input.venue === 'string' ? input.venue.trim() : '';
-    const category = typeof input.category === 'string' ? input.category.trim().toLowerCase() : '';
-
-    if (!eventCode) {
-      throw new ValidationError('Event code is required');
-    }
-    if (!name) {
-      throw new ValidationError('Event name is required');
-    }
-    if (!venue) {
-      throw new ValidationError('Venue is required');
-    }
-    if (!category) {
-      throw new ValidationError('Category is required');
-    }
-
-    const dateTime = this.parseIsoDate(input.dateTime, 'dateTime');
+    const eventCode = requireNonEmptyString(input.eventCode, 'Event code');
+    const name = requireNonEmptyString(input.name, 'Event name');
+    const venue = requireNonEmptyString(input.venue, 'Venue');
+    const category = requireNonEmptyString(input.category, 'Category').toLowerCase();
+    const dateTime = requireIsoDate(input.dateTime, 'dateTime');
 
     const ticketPrice = Number(input.ticketPrice);
     if (!Number.isFinite(ticketPrice) || ticketPrice < 0) {
@@ -149,19 +146,8 @@ export class EventService {
       venue,
       category,
       dateTime,
-      ticketPrice: Math.round(ticketPrice * 100) / 100,
+      ticketPrice: roundCurrency(ticketPrice),
       seatsAvailable,
     };
-  }
-
-  private parseIsoDate(raw: string, fieldName: string): string {
-    if (typeof raw !== 'string' || !raw.trim()) {
-      throw new ValidationError(`${fieldName} is required`);
-    }
-    const parsed = new Date(raw);
-    if (Number.isNaN(parsed.getTime())) {
-      throw new ValidationError(`${fieldName} must be a valid ISO date/time`);
-    }
-    return parsed.toISOString();
   }
 }

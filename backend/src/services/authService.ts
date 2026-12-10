@@ -4,9 +4,8 @@ import { v4 as uuidv4 } from 'uuid';
 import { AppConfig } from '../config/env';
 import { ConflictError, UnauthorizedError, ValidationError } from '../domain/errors';
 import { AuthPayload, AuthResponse, LoginInput, PublicUser, RegisterInput, User, UserRole } from '../domain/types';
+import { requireNonEmptyString, requireValidEmail } from '../domain/validators';
 import { IUserRepository } from '../repositories/interfaces';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export class AuthService {
   constructor(
@@ -15,16 +14,10 @@ export class AuthService {
   ) {}
 
   public async register(input: RegisterInput): Promise<AuthResponse> {
-    const name = typeof input.name === 'string' ? input.name.trim() : '';
-    const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
+    const name = requireNonEmptyString(input.name, 'Name');
+    const email = requireValidEmail(input.email);
     const password = typeof input.password === 'string' ? input.password : '';
 
-    if (!name) {
-      throw new ValidationError('Name is required');
-    }
-    if (!EMAIL_REGEX.test(email)) {
-      throw new ValidationError('A valid email address is required');
-    }
     if (password.length < 6) {
       throw new ValidationError('Password must be at least 6 characters long');
     }

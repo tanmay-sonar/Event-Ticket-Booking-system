@@ -9,7 +9,12 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json-summary'],
       include: ['src/**/*.ts'],
-      exclude: ['src/server.ts'],
+      exclude: [
+        'src/server.ts',
+        'src/types/**',
+        'src/domain/types.ts',
+        'src/repositories/interfaces.ts',
+      ],
     },
   },
 });

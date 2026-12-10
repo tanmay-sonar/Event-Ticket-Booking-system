@@ -99,3 +99,4 @@ export class SqliteBookingRepository implements IBookingRepository {
     return updated;
   }
 }
+

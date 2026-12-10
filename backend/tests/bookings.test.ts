@@ -272,3 +272,4 @@ describe('Bookings API (/api/events/:id/book, /api/events/:id/add-seats, /api/bo
     });
   });
 });
+
