@@ -1,5 +1,5 @@
 import { CalendarDays, LogOut, Plus, ShieldCheck, Ticket } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 interface NavbarProps {
@@ -9,6 +9,12 @@ interface NavbarProps {
 export function Navbar({ onOpenCreateEvent }: NavbarProps) {
   const { user, isAdmin, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   const navLinkClass = (path: string) =>
     `inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
@@ -71,7 +77,7 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
               )}
               <button
                 type="button"
-                onClick={logout}
+                onClick={handleLogout}
                 title="Sign out"
                 aria-label="Sign out"
                 className="inline-flex items-center gap-1 rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer"
@@ -85,3 +91,4 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
     </header>
   );
 }
+

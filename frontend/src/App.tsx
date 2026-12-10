@@ -14,10 +14,10 @@ export function AppContent() {
 
   const notify = useCallback((type: 'success' | 'error', message: string) => {
     const id = `${Date.now()}-${Math.random()}`;
-    setToasts((prev) => [...prev, { id, type, message }]);
+    setToasts((prev) => [...prev.slice(-1), { id, type, message }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4500);
+    }, 3500);
   }, []);
 
   const dismissToast = useCallback((id: string) => {
@@ -64,3 +64,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
