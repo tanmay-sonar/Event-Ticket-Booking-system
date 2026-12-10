@@ -146,3 +146,4 @@ export function EventFilters({ filters, onChange, onClear, isAdmin }: EventFilte
     </section>
   );
 }
+

@@ -144,3 +144,4 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
     </div>
   );
 }
+

@@ -268,3 +268,4 @@ export function AuthPage({ onNotify }: AuthPageProps) {
     </div>
   );
 }
+

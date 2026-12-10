@@ -117,3 +117,4 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
     </main>
   );
 }
+

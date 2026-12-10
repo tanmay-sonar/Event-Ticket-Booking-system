@@ -56,3 +56,4 @@ export function getCategoryStyle(category: string) {
     }
   );
 }
+

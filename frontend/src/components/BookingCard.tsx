@@ -84,3 +84,4 @@ export function BookingCard({ booking, cancelling, onCancel }: BookingCardProps)
     </article>
   );
 }
+

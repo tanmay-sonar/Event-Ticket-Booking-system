@@ -216,3 +216,4 @@ export function AdminEventModal({ initialEvent, onClose, onSubmit }: AdminEventM
     </div>
   );
 }
+
