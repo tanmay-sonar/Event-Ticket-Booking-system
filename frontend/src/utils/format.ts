@@ -35,39 +35,34 @@ export function isPastEvent(isoString: string): boolean {
 export interface CategoryTheme {
   label: string;
   pill: string;
-  stripBg: string;
-  stripInk: string;
-  accentHex: string;
+  posterGradient: string;
+  glowColor: string;
 }
 
 export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   concert: {
     label: 'Concert',
-    pill: 'bg-rose-50 text-rose-800 border-rose-200',
-    stripBg: 'bg-[#FFF3F0]',
-    stripInk: 'text-[#B91C1C]',
-    accentHex: '#D9381E',
+    pill: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+    posterGradient: 'from-[#3B0A18] via-[#1C0B16] to-[#111118]',
+    glowColor: '#E11D48',
   },
   conference: {
     label: 'Conference',
-    pill: 'bg-blue-50 text-blue-800 border-blue-200',
-    stripBg: 'bg-[#EFF6FF]',
-    stripInk: 'text-[#1D4ED8]',
-    accentHex: '#1D4ED8',
+    pill: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+    posterGradient: 'from-[#0D213F] via-[#11172A] to-[#111118]',
+    glowColor: '#0EA5E9',
   },
   sports: {
     label: 'Sports',
-    pill: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    stripBg: 'bg-[#ECFDF5]',
-    stripInk: 'text-[#047857]',
-    accentHex: '#047857',
+    pill: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+    posterGradient: 'from-[#0A2E22] via-[#0E1E19] to-[#111118]',
+    glowColor: '#10B981',
   },
   theatre: {
     label: 'Theatre',
-    pill: 'bg-amber-50 text-amber-900 border-amber-200',
-    stripBg: 'bg-[#FEF9E7]',
-    stripInk: 'text-[#92400E]',
-    accentHex: '#B45309',
+    pill: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+    posterGradient: 'from-[#3B2108] via-[#20140A] to-[#111118]',
+    glowColor: '#F59E0B',
   },
 };
 
@@ -75,10 +70,9 @@ export function getCategoryStyle(category: string): CategoryTheme {
   return (
     CATEGORY_THEMES[category.toLowerCase()] ?? {
       label: category.charAt(0).toUpperCase() + category.slice(1),
-      pill: 'bg-stone-100 text-stone-800 border-stone-300',
-      stripBg: 'bg-stone-100',
-      stripInk: 'text-stone-800',
-      accentHex: '#44403C',
+      pill: 'bg-zinc-700/40 text-zinc-200 border-zinc-600/60',
+      posterGradient: 'from-[#22222E] via-[#15151E] to-[#111118]',
+      glowColor: '#A1A1AA',
     }
   );
 }

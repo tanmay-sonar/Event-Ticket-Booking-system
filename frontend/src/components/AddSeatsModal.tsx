@@ -35,31 +35,31 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#141413]/55 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-seats-modal-title"
     >
-      <div className="w-full max-w-sm rounded-2xl border border-[#E5E1D8] bg-white p-6 shadow-2xl">
+      <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#13131A] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-emerald-400">
               <PlusCircle className="h-3.5 w-3.5" />
               Seat Inventory
             </span>
-            <h2 id="add-seats-modal-title" className="mt-1 font-display text-lg font-bold text-[#141413]">
+            <h2 id="add-seats-modal-title" className="mt-1 font-display text-lg font-bold text-white">
               Add Seats — {event.name}
             </h2>
-            <p className="mt-1 text-xs text-stone-500">
+            <p className="mt-1 text-xs text-zinc-400">
               Current seats available:{' '}
-              <strong className="text-[#141413]">{event.seatsAvailable}</strong>
+              <strong className="text-white">{event.seatsAvailable}</strong>
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 hover:text-[#141413] cursor-pointer"
+            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -74,8 +74,8 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
                 onClick={() => setSeats(String(preset))}
                 className={`flex-1 rounded-lg border py-1.5 text-xs font-semibold cursor-pointer ${
                   seats === String(preset)
-                    ? 'border-[#141413] bg-[#141413] text-white'
-                    : 'border-[#E5E1D8] bg-[#FAF8F4] text-stone-700 hover:border-stone-400'
+                    ? 'border-emerald-500 bg-emerald-600 text-white'
+                    : 'border-zinc-800 bg-[#09090D] text-zinc-300 hover:border-zinc-600'
                 }`}
               >
                 +{preset}
@@ -84,7 +84,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
           </div>
 
           <div>
-            <label htmlFor="seats-to-add" className="block text-xs font-semibold text-stone-700 mb-1">
+            <label htmlFor="seats-to-add" className="block text-xs font-semibold text-zinc-300 mb-1">
               Additional Seats
             </label>
             <input
@@ -95,12 +95,12 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
               required
               value={seats}
               onChange={(e) => setSeats(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-zinc-800 bg-[#09090D] px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
             />
           </div>
 
           {error && (
-            <p className="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-sm text-rose-800">
+            <p className="rounded-xl bg-rose-500/15 border border-rose-500/35 px-3 py-2 text-sm text-rose-300">
               {error}
             </p>
           )}
@@ -109,14 +109,14 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-[#E5E1D8] px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-100 cursor-pointer"
+              className="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-300 hover:bg-zinc-800 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50 cursor-pointer"
             >
               {submitting ? 'Updating...' : 'Add Seats'}
             </button>

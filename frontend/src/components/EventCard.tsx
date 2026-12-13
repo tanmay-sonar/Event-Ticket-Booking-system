@@ -1,6 +1,7 @@
 import { Bookmark, Clock, Info, MapPin, Pencil, PlusCircle, Trash2 } from 'lucide-react';
 import { EventItem } from '../types';
 import { formatCurrency, getCalendarParts, getCategoryStyle, isPastEvent } from '../utils/format';
+import { PosterArtwork } from './PosterArtwork';
 
 interface EventCardProps {
   event: EventItem;
@@ -35,87 +36,90 @@ export function EventCard({
   const bookLabel = past ? 'Event Started' : soldOut ? 'Sold Out' : 'Book';
 
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E1D8] bg-white shadow-[0_1px_3px_rgba(20,20,19,0.04)] transition-all duration-200 hover:border-stone-400 hover:shadow-[0_10px_28px_rgba(20,20,19,0.08)]">
-      {/* Category Header Strip */}
-      <div className={`${theme.stripBg} px-5 py-3 border-b border-[#EFECE4] flex items-center justify-between gap-2`}>
-        <div className="flex items-center gap-2">
+    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#13131A] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-600">
+      {/* Visual Poster Header */}
+      <div className="relative">
+        <PosterArtwork category={event.category} compact />
+
+        {/* Overlay Badges on Poster */}
+        <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
           <span
-            className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${theme.pill}`}
+            className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md ${theme.pill}`}
           >
             {theme.label}
           </span>
-          <span className="font-mono-code text-[11px] font-medium text-stone-500">
-            {event.eventCode}
-          </span>
+
+          <button
+            type="button"
+            onClick={() => onToggleSave(event.id)}
+            aria-label={saved ? 'Remove from saved events' : 'Save event'}
+            title={saved ? 'Remove from saved' : 'Save event'}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/45 text-zinc-200 backdrop-blur-md hover:border-amber-400 hover:text-amber-300 transition-colors cursor-pointer"
+          >
+            <Bookmark className={`h-4 w-4 ${saved ? 'fill-amber-400 text-amber-400' : ''}`} />
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onToggleSave(event.id)}
-          aria-label={saved ? 'Remove from saved events' : 'Save event'}
-          title={saved ? 'Remove from saved' : 'Save event'}
-          className="rounded-lg p-1.5 text-stone-500 hover:bg-white/80 hover:text-[#D9381E] transition-colors cursor-pointer"
-        >
-          <Bookmark className={`h-4 w-4 ${saved ? 'fill-[#D9381E] text-[#D9381E]' : ''}`} />
-        </button>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
-        <div className="space-y-3">
-          <div className="flex items-start gap-3.5">
-            {/* Editorial Tear-off Calendar Block */}
-            <div className="flex flex-col items-center justify-center rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] px-2.5 py-1.5 min-w-[54px] shrink-0 text-center">
-              <span className="font-mono-code text-[10px] font-bold uppercase tracking-widest text-[#D9381E]">
+        {/* Overlaid Date Badge + Event Code */}
+        <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-zinc-700/80 bg-[#09090D]/90 px-2.5 py-1 min-w-[48px] text-center backdrop-blur-md">
+              <span className="font-mono-code text-[10px] font-bold uppercase tracking-widest text-rose-400">
                 {cal.month}
               </span>
-              <span className="font-display text-xl font-bold leading-tight text-[#141413]">
+              <span className="font-display text-lg font-bold leading-tight text-white">
                 {cal.day}
               </span>
             </div>
-
-            <div className="min-w-0 flex-1">
-              <button
-                type="button"
-                onClick={() => onViewDetails(event)}
-                className="text-left cursor-pointer group/title"
-              >
-                <h3 className="font-display text-lg font-bold text-[#141413] leading-snug line-clamp-2 group-hover/title:text-[#D9381E] transition-colors">
-                  {event.name}
-                </h3>
-              </button>
-              <p className="mt-1 flex items-center gap-1.5 text-xs text-stone-500">
-                <Clock className="h-3.5 w-3.5 shrink-0" />
-                <span>{cal.time}</span>
-              </p>
-            </div>
+            <span className="inline-flex items-center gap-1 rounded-lg bg-black/60 px-2 py-1 text-[11px] font-medium text-zinc-200 backdrop-blur-sm">
+              <Clock className="h-3 w-3 text-amber-400" />
+              {cal.time}
+            </span>
           </div>
 
+          <span className="rounded-md border border-zinc-700/80 bg-[#09090D]/85 px-2 py-0.5 font-mono-code text-[11px] text-zinc-300">
+            {event.eventCode}
+          </span>
+        </div>
+      </div>
+
+      {/* Poster Card Body */}
+      <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
+        <div className="space-y-2.5">
+          <button
+            type="button"
+            onClick={() => onViewDetails(event)}
+            className="text-left cursor-pointer group/title block w-full"
+          >
+            <h3 className="font-display text-lg font-bold text-white leading-snug line-clamp-2 group-hover/title:text-rose-400 transition-colors">
+              {event.name}
+            </h3>
+          </button>
+
           {event.description && (
-            <p className="text-xs leading-relaxed text-stone-600 line-clamp-2">
+            <p className="text-xs leading-relaxed text-zinc-400 line-clamp-2">
               {event.description}
             </p>
           )}
 
-          <div className="flex items-center gap-1.5 text-xs font-medium text-stone-700">
-            <MapPin className="h-3.5 w-3.5 text-stone-400 shrink-0" />
+          <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-300 pt-0.5">
+            <MapPin className="h-3.5 w-3.5 text-rose-400 shrink-0" />
             <span className="truncate">{event.venue}</span>
           </div>
 
-          {/* Seat Availability Pill */}
           <div className="flex items-center justify-between gap-2 pt-1">
             <span
               className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
                 soldOut
-                  ? 'text-rose-700'
+                  ? 'text-rose-400'
                   : lowSeats
-                    ? 'text-amber-700'
-                    : 'text-emerald-700'
+                    ? 'text-amber-400'
+                    : 'text-emerald-400'
               }`}
             >
               <span
                 className={`h-2 w-2 rounded-full ${
-                  soldOut ? 'bg-rose-600' : lowSeats ? 'bg-amber-500' : 'bg-emerald-600'
+                  soldOut ? 'bg-rose-500' : lowSeats ? 'bg-amber-400' : 'bg-emerald-400'
                 }`}
               />
               {soldOut
@@ -128,7 +132,7 @@ export function EventCard({
             <button
               type="button"
               onClick={() => onViewDetails(event)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-stone-500 hover:text-[#141413] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer"
             >
               <Info className="h-3.5 w-3.5" />
               Details
@@ -136,14 +140,14 @@ export function EventCard({
           </div>
         </div>
 
-        {/* Ticket Stub Footer */}
-        <div className="pt-3.5 border-t border-dashed border-[#DDD8CE] space-y-3">
+        {/* Footer */}
+        <div className="pt-3.5 border-t border-zinc-800/90 space-y-3">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                 Per Ticket
               </p>
-              <p className="font-display text-xl font-bold text-[#141413]">
+              <p className="font-display text-xl font-bold text-white">
                 {formatCurrency(event.ticketPrice)}
               </p>
             </div>
@@ -154,8 +158,8 @@ export function EventCard({
               onClick={() => onBook(event)}
               className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition-all ${
                 bookDisabled
-                  ? 'cursor-not-allowed bg-stone-100 text-stone-400 border border-stone-200'
-                  : 'cursor-pointer bg-[#D9381E] text-white shadow-sm hover:bg-[#B82D16] active:scale-[0.98]'
+                  ? 'cursor-not-allowed bg-zinc-800/80 text-zinc-500 border border-zinc-700/60'
+                  : 'cursor-pointer bg-rose-600 text-white shadow-lg shadow-rose-950/50 hover:bg-rose-500 active:scale-[0.98]'
               }`}
             >
               {bookLabel}
@@ -163,11 +167,11 @@ export function EventCard({
           </div>
 
           {isAdmin && (
-            <div className="flex items-center justify-between gap-1.5 pt-2.5 border-t border-[#EFECE4]">
+            <div className="flex items-center justify-between gap-1.5 pt-2.5 border-t border-zinc-800/70">
               <button
                 type="button"
                 onClick={() => onAddSeats(event)}
-                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-50 border border-emerald-200 px-2 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-2 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors cursor-pointer"
               >
                 <PlusCircle className="h-3.5 w-3.5" />
                 Add Seats
@@ -175,7 +179,7 @@ export function EventCard({
               <button
                 type="button"
                 onClick={() => onEdit(event)}
-                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-stone-100 border border-stone-200 px-2 py-1.5 text-xs font-semibold text-stone-800 hover:bg-stone-200 transition-colors cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-zinc-800/80 border border-zinc-700/70 px-2 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition-colors cursor-pointer"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 Edit
@@ -183,7 +187,7 @@ export function EventCard({
               <button
                 type="button"
                 onClick={() => onDelete(event)}
-                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-rose-50 border border-rose-200 px-2 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100 transition-colors cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-rose-500/10 border border-rose-500/25 px-2 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Delete

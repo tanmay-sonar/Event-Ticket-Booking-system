@@ -7,6 +7,7 @@ import { BookTicketsModal } from '../components/BookTicketsModal';
 import { EventCard } from '../components/EventCard';
 import { EventDetailModal } from '../components/EventDetailModal';
 import { EventFilters, SortOption } from '../components/EventFilters';
+import { HeroSpotlight } from '../components/HeroSpotlight';
 import { useAuth } from '../context/AuthContext';
 import { useWatchlist } from '../hooks/useWatchlist';
 import { EventFormInput, EventItem, EventSearchParams } from '../types';
@@ -141,72 +142,51 @@ export function EventsDashboardPage({
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-      {/* Crisp Editorial Masthead */}
-      <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E5E1D8]">
-        <div className="space-y-1.5 max-w-2xl">
-          <p className="font-mono-code text-xs font-semibold uppercase tracking-widest text-[#D9381E]">
-            Live Box Office · India
-          </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
-            Upcoming Shows &amp; Experiences
-          </h1>
-          <p className="text-sm text-stone-600">
-            Instant seat reservations in INR (Rs.) with scannable digital E-Tickets and free
-            cancellation before showtime.
-          </p>
-        </div>
+      {/* Featured Cinema Spotlight Carousel Banner */}
+      {!loading && events.length > 0 && (
+        <HeroSpotlight
+          events={events}
+          onBook={setBookingTarget}
+          onViewDetails={setDetailTarget}
+        />
+      )}
 
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="rounded-xl border border-[#E5E1D8] bg-white px-4 py-2.5 text-center shadow-2xs">
-            <p className="font-display text-2xl font-bold text-[#141413]">{events.length}</p>
-            <p className="font-mono-code text-[10px] uppercase tracking-wider text-stone-500">
-              Live Events
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#E5E1D8] bg-white px-4 py-2.5 text-center shadow-2xs">
-            <p className="font-display text-2xl font-bold text-emerald-700">{totalSeatsOpen}</p>
-            <p className="font-mono-code text-[10px] uppercase tracking-wider text-stone-500">
-              Open Seats
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Admin Operational Strip */}
+      {/* Admin Operational Inventory Strip */}
       {isAdmin && (
         <section
           aria-label="Admin inventory overview"
           className="grid grid-cols-2 sm:grid-cols-4 gap-3"
         >
-          <div className="rounded-xl border border-[#E5E1D8] bg-white px-4 py-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+          <div className="rounded-xl border border-zinc-800 bg-[#13131A] px-4 py-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
               Total Listed
             </p>
-            <p className="mt-0.5 font-display text-xl font-bold text-[#141413]">{events.length}</p>
+            <p className="mt-0.5 font-display text-xl font-bold text-white">{events.length}</p>
           </div>
-          <div className="rounded-xl border border-[#E5E1D8] bg-white px-4 py-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+          <div className="rounded-xl border border-zinc-800 bg-[#13131A] px-4 py-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
               Open Capacity
             </p>
-            <p className="mt-0.5 font-display text-xl font-bold text-emerald-700">
+            <p className="mt-0.5 font-display text-xl font-bold text-emerald-400">
               {totalSeatsOpen} seats
             </p>
           </div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
               Low Stock (≤ 20)
             </p>
-            <p className="mt-0.5 font-display text-xl font-bold text-amber-900">{lowStockCount}</p>
+            <p className="mt-0.5 font-display text-xl font-bold text-amber-200">{lowStockCount}</p>
           </div>
-          <div className="rounded-xl border border-rose-200 bg-rose-50/60 px-4 py-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-800">
+          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-300">
               Sold Out Alerts
             </p>
-            <p className="mt-0.5 font-display text-xl font-bold text-rose-900">{soldOutCount}</p>
+            <p className="mt-0.5 font-display text-xl font-bold text-rose-200">{soldOutCount}</p>
           </div>
         </section>
       )}
 
+      {/* Compact Horizontal Filter Bar */}
       <EventFilters
         filters={filters}
         sortBy={sortBy}
@@ -223,24 +203,34 @@ export function EventsDashboardPage({
         isAdmin={isAdmin}
       />
 
+      {/* Poster Grid Header */}
+      <div className="flex items-center justify-between">
+        <h2 className="font-display text-xl font-bold text-white">
+          {savedOnly ? 'Saved Shows' : 'All Upcoming Shows'}
+          <span className="ml-2 font-mono-code text-xs font-normal text-zinc-400">
+            ({displayedEvents.length})
+          </span>
+        </h2>
+      </div>
+
       {loading ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="h-72 rounded-2xl border border-[#E5E1D8] bg-white/70 animate-pulse"
+              className="h-80 rounded-2xl border border-zinc-800 bg-[#13131A]/70 animate-pulse"
             />
           ))}
         </div>
       ) : displayedEvents.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center space-y-3">
-          <CalendarSearch className="mx-auto h-10 w-10 text-stone-400" />
-          <h2 className="font-display text-lg font-bold text-[#141413]">
+        <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#13131A]/60 p-12 text-center space-y-3">
+          <CalendarSearch className="mx-auto h-10 w-10 text-zinc-500" />
+          <h3 className="font-display text-lg font-bold text-white">
             {savedOnly ? 'No saved events yet' : 'No matching events found'}
-          </h2>
-          <p className="text-sm text-stone-500">
+          </h3>
+          <p className="text-sm text-zinc-400">
             {savedOnly
-              ? 'Click the bookmark icon on any event card to add it to your shortlist.'
+              ? 'Click the bookmark icon on any poster card to add it to your shortlist.'
               : 'Try adjusting your search keywords, Rs. price range, or category filters.'}
           </p>
         </div>
@@ -302,13 +292,13 @@ export function EventsDashboardPage({
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#141413]/55 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-[#E5E1D8] bg-white p-6 shadow-2xl space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#141413]">Delete Event?</h2>
-            <p className="text-sm text-stone-600">
+          <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#13131A] p-6 shadow-2xl space-y-4">
+            <h2 className="font-display text-lg font-bold text-white">Delete Event?</h2>
+            <p className="text-sm text-zinc-300">
               Are you sure you want to delete <strong>{deleteTarget.name}</strong> (
               {deleteTarget.eventCode})? This action cannot be undone.
             </p>
@@ -316,14 +306,14 @@ export function EventsDashboardPage({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="rounded-xl border border-[#E5E1D8] px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-100 cursor-pointer"
+                className="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-300 hover:bg-zinc-800 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="rounded-xl bg-[#D9381E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#B82D16] cursor-pointer"
+                className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 cursor-pointer"
               >
                 Delete Event
               </button>

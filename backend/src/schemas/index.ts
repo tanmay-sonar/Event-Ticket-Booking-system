@@ -29,9 +29,7 @@ export const CreateEventBodySchema = z.object({
   description: z.string().optional(),
   venue: z.string().min(1, 'Venue is required'),
   category: z.enum(VALID_CATEGORIES, {
-    errorMap: () => ({
-      message: `Category must be one of: ${VALID_CATEGORIES.join(', ')}`,
-    }),
+    error: `Category must be one of: ${VALID_CATEGORIES.join(', ')}`,
   }),
   dateTime: z
     .string()
@@ -40,10 +38,10 @@ export const CreateEventBodySchema = z.object({
       message: 'dateTime must be a valid ISO date/time',
     }),
   ticketPrice: z
-    .number({ invalid_type_error: 'ticketPrice must be a number' })
+    .number({ error: 'ticketPrice must be a number' })
     .min(0, 'Ticket price must be a non-negative number'),
   seatsAvailable: z
-    .number({ invalid_type_error: 'seatsAvailable must be a number' })
+    .number({ error: 'seatsAvailable must be a number' })
     .int('seatsAvailable must be a whole number')
     .min(0, 'seatsAvailable must be at least 0'),
 });
@@ -53,7 +51,7 @@ export const UpdateEventBodySchema = CreateEventBodySchema.partial();
 
 export const AddSeatsBodySchema = z.object({
   seats: z
-    .number({ invalid_type_error: 'seats must be a number' })
+    .number({ error: 'seats must be a number' })
     .int('seats must be a whole number')
     .min(1, 'seats must be at least 1'),
 });
@@ -62,7 +60,7 @@ export const AddSeatsBodySchema = z.object({
 
 export const BookTicketsBodySchema = z.object({
   tickets: z
-    .number({ invalid_type_error: 'tickets must be a number' })
+    .number({ error: 'tickets must be a number' })
     .int('tickets must be a whole number')
     .min(1, 'tickets must be at least 1'),
 });

@@ -1,4 +1,4 @@
-import { Response, Router } from 'express';
+import { NextFunction, Response, Router } from 'express';
 import { createEventController } from '../controllers/eventController';
 import { AuthenticatedRequest, requireAdmin } from '../middleware/authMiddleware';
 import { validateBody } from '../middleware/validate';
@@ -14,7 +14,7 @@ import { EventService } from '../services/eventService';
 export function createEventRouter(
   eventService: EventService,
   bookingService: BookingService,
-  authenticate: (req: AuthenticatedRequest, res: Response, next: Parameters<typeof authenticate>[2]) => void
+  authenticate: (req: AuthenticatedRequest, res: Response, next: NextFunction) => void
 ): Router {
   const router = Router();
   const ctrl = createEventController(eventService, bookingService);

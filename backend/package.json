@@ -17,14 +17,19 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.2",
-    "uuid": "^11.0.5"
+    "morgan": "^1.12.1",
+    "uuid": "^11.0.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/jsonwebtoken": "^9.0.7",
+    "@types/morgan": "^1.9.10",
     "@types/node": "^22.15.0",
     "@types/supertest": "^6.0.2",
     "@vitest/coverage-v8": "^2.1.8",
@@ -34,4 +39,3 @@
     "vitest": "^2.1.8"
   }
 }
-

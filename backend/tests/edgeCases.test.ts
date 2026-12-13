@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { seedDatabase } from '../src/db/seed';
 import {
@@ -24,6 +25,22 @@ describe('Edge Cases, Error Handling & Seeding', () => {
       .get('/api/events')
       .set('Authorization', 'Bearer invalid.jwt.token');
     expect(res.status).toBe(401);
+  });
+
+  it('rejects an already-expired JWT with 401 and a clear error message', async () => {
+    // Sign a token that expired 1 second ago
+    const expiredToken = jwt.sign(
+      { userId: 'u-fake', email: 'x@x.com', role: 'user', name: 'X' },
+      'dev-secret-key-change-in-production', // matches testApp default
+      { expiresIn: -1 } // already expired
+    );
+
+    const res = await request(ctx.app)
+      .get('/api/events')
+      .set('Authorization', `Bearer ${expiredToken}`);
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toMatch(/invalid|expired/i);
   });
 
   it('returns 404 for unknown event or booking IDs', async () => {

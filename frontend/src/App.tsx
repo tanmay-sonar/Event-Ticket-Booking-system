@@ -34,7 +34,7 @@ export function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F4EF] text-[#141413]">
+    <div className="min-h-screen bg-[#09090D] text-zinc-100">
       <Navbar onOpenCreateEvent={() => setCreateModalOpen(true)} />
       <Routes>
         <Route

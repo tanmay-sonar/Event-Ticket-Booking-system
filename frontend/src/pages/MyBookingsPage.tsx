@@ -80,31 +80,31 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E1D8]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-zinc-800">
         <div>
-          <p className="font-mono-code text-xs font-semibold uppercase tracking-widest text-[#D9381E]">
+          <p className="font-mono-code text-xs font-semibold uppercase tracking-widest text-rose-400">
             Reservations &amp; Passes
           </p>
-          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#141413]">
+          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-white">
             My Bookings
           </h1>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Access your scannable E-Tickets or cancel confirmed passes before an event begins.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-[#E5E1D8] bg-white px-4 py-2.5 text-center shadow-2xs">
-            <p className="font-display text-xl font-bold text-[#141413]">{totalTickets}</p>
-            <p className="font-mono-code text-[10px] uppercase tracking-wider text-stone-500">
+          <div className="rounded-xl border border-zinc-800 bg-[#13131A] px-4 py-2.5 text-center">
+            <p className="font-display text-xl font-bold text-white">{totalTickets}</p>
+            <p className="font-mono-code text-[10px] uppercase tracking-wider text-zinc-400">
               Active Tickets
             </p>
           </div>
-          <div className="rounded-xl border border-[#E5E1D8] bg-white px-4 py-2.5 text-center shadow-2xs">
-            <p className="font-display text-xl font-bold text-emerald-700">
+          <div className="rounded-xl border border-zinc-800 bg-[#13131A] px-4 py-2.5 text-center">
+            <p className="font-display text-xl font-bold text-amber-400">
               {formatCurrency(totalSpent)}
             </p>
-            <p className="font-mono-code text-[10px] uppercase tracking-wider text-stone-500">
+            <p className="font-mono-code text-[10px] uppercase tracking-wider text-zinc-400">
               Confirmed Paid
             </p>
           </div>
@@ -133,8 +133,8 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
                 onClick={() => setStatusTab(tab.key)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                   statusTab === tab.key
-                    ? 'bg-[#141413] text-white border-[#141413]'
-                    : 'bg-white text-stone-700 border-[#E5E1D8] hover:border-stone-400'
+                    ? 'bg-rose-600 text-white border-rose-500'
+                    : 'bg-[#13131A] text-zinc-300 border-zinc-800 hover:border-zinc-600'
                 }`}
               >
                 {tab.label}
@@ -143,13 +143,13 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
             <input
               type="text"
               placeholder="Filter your bookings..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E1D8] bg-white pl-9 pr-3 py-2 text-sm text-[#141413] placeholder:text-stone-400 focus:border-[#141413] focus:outline-none"
+              className="w-full rounded-xl border border-zinc-800 bg-[#13131A] pl-9 pr-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-rose-500 focus:outline-none"
             />
           </div>
         </div>
@@ -160,31 +160,31 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
           {[1, 2].map((n) => (
             <div
               key={n}
-              className="h-32 rounded-2xl border border-[#E5E1D8] bg-white/70 animate-pulse"
+              className="h-32 rounded-2xl border border-zinc-800 bg-[#13131A]/70 animate-pulse"
             />
           ))}
         </div>
       ) : bookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center space-y-4">
-          <Ticket className="mx-auto h-10 w-10 text-stone-400" />
+        <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#13131A]/50 p-12 text-center space-y-4">
+          <Ticket className="mx-auto h-10 w-10 text-zinc-500" />
           <div>
-            <h2 className="font-display text-lg font-bold text-[#141413]">
+            <h2 className="font-display text-lg font-bold text-white">
               You have no bookings yet
             </h2>
-            <p className="mt-1 text-sm text-stone-500">
+            <p className="mt-1 text-sm text-zinc-400">
               Explore upcoming concerts, conferences, sports, and theatre shows to reserve seats.
             </p>
           </div>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#D9381E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#B82D16] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-rose-500 transition-colors"
           >
             Browse Upcoming Events
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       ) : filteredBookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center text-sm text-stone-500">
+        <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#13131A]/50 p-10 text-center text-sm text-zinc-400">
           No bookings match the selected filter.
         </div>
       ) : (
