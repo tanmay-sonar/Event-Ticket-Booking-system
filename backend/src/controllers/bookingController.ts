@@ -1,5 +1,6 @@
 import { NextFunction, Response } from 'express';
 import { UnauthorizedError } from '../domain/errors';
+import { parsePagination } from '../domain/pagination';
 import { AuthenticatedRequest } from '../middleware/authMiddleware';
 import { BookingService } from '../services/bookingService';
 
@@ -20,8 +21,15 @@ export function createBookingController(bookingService: BookingService): Booking
         if (!req.user) {
           throw new UnauthorizedError();
         }
-        const bookings = bookingService.getUserBookings(req.user.userId);
-        res.status(200).json({ bookings });
+        const pagination = parsePagination(req.query.page, req.query.limit);
+        const result = bookingService.getUserBookings(req.user.userId, pagination);
+        res.status(200).json({
+          bookings: result.items,
+          total: result.total,
+          page: result.page,
+          limit: result.limit,
+          totalPages: result.totalPages,
+        });
       } catch (err) {
         next(err);
       }

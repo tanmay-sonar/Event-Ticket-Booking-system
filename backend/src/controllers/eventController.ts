@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { UnauthorizedError } from '../domain/errors';
+import { parseEventSort, parsePagination } from '../domain/pagination';
 import { AuthenticatedRequest } from '../middleware/authMiddleware';
 import { BookingService } from '../services/bookingService';
 import { EventService } from '../services/eventService';
@@ -28,8 +29,16 @@ export function createEventController(
     list(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
       try {
         const includePast = req.query.includePast === 'true' && req.user?.role === 'admin';
-        const events = eventService.getUpcomingEvents(includePast);
-        res.status(200).json({ events });
+        const pagination = parsePagination(req.query.page, req.query.limit);
+        const { sortBy, sortOrder } = parseEventSort(req.query.sortBy, req.query.sortOrder);
+        const result = eventService.getUpcomingEvents(includePast, pagination, sortBy, sortOrder);
+        res.status(200).json({
+          events: result.items,
+          total: result.total,
+          page: result.page,
+          limit: result.limit,
+          totalPages: result.totalPages,
+        });
       } catch (err) {
         next(err);
       }
@@ -42,18 +51,32 @@ export function createEventController(
           return Number(val);
         };
 
-        const events = eventService.searchEvents({
-          name: typeof req.query.name === 'string' ? req.query.name : undefined,
-          venue: typeof req.query.venue === 'string' ? req.query.venue : undefined,
-          category: typeof req.query.category === 'string' ? req.query.category : undefined,
-          startDate:
-            typeof req.query.startDate === 'string' ? req.query.startDate : undefined,
-          endDate: typeof req.query.endDate === 'string' ? req.query.endDate : undefined,
-          minPrice: parseOptionalNum(req.query.minPrice),
-          maxPrice: parseOptionalNum(req.query.maxPrice),
-          includePast: req.query.includePast === 'true' && req.user?.role === 'admin',
+        const pagination = parsePagination(req.query.page, req.query.limit);
+        const { sortBy, sortOrder } = parseEventSort(req.query.sortBy, req.query.sortOrder);
+
+        const result = eventService.searchEvents(
+          {
+            name: typeof req.query.name === 'string' ? req.query.name : undefined,
+            venue: typeof req.query.venue === 'string' ? req.query.venue : undefined,
+            category: typeof req.query.category === 'string' ? req.query.category : undefined,
+            startDate:
+              typeof req.query.startDate === 'string' ? req.query.startDate : undefined,
+            endDate: typeof req.query.endDate === 'string' ? req.query.endDate : undefined,
+            minPrice: parseOptionalNum(req.query.minPrice),
+            maxPrice: parseOptionalNum(req.query.maxPrice),
+            includePast: req.query.includePast === 'true' && req.user?.role === 'admin',
+          },
+          pagination,
+          sortBy,
+          sortOrder
+        );
+        res.status(200).json({
+          events: result.items,
+          total: result.total,
+          page: result.page,
+          limit: result.limit,
+          totalPages: result.totalPages,
         });
-        res.status(200).json({ events });
       } catch (err) {
         next(err);
       }

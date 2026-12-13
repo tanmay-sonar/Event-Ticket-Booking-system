@@ -5,6 +5,7 @@ import {
   NotFoundError,
   ValidationError,
 } from '../domain/errors';
+import { PaginatedResult, PaginationParams, paginate } from '../domain/pagination';
 import { Booking, BookingWithEvent } from '../domain/types';
 import { requirePositiveWholeNumber, roundCurrency } from '../domain/validators';
 import {
@@ -67,8 +68,13 @@ export class BookingService {
     });
   }
 
-  public getUserBookings(userId: string): BookingWithEvent[] {
-    return this.bookingRepo.findByUserIdWithEvents(userId);
+  public getUserBookings(
+    userId: string,
+    pagination?: PaginationParams
+  ): PaginatedResult<BookingWithEvent> {
+    const all = this.bookingRepo.findByUserIdWithEvents(userId);
+    const { page = 1, limit = 20 } = pagination ?? {};
+    return paginate(all, page, limit);
   }
 
   public cancelBooking(userId: string, bookingId: string): Booking {

@@ -1,6 +1,13 @@
 import { v4 as uuidv4 } from 'uuid';
 import { ConflictError, NotFoundError, ValidationError } from '../domain/errors';
 import {
+  EventSortField,
+  PaginatedResult,
+  PaginationParams,
+  SortOrder,
+  paginate,
+} from '../domain/pagination';
+import {
   CreateEventInput,
   Event,
   EventSearchFilters,
@@ -40,14 +47,27 @@ export class EventService {
     return this.eventRepo.create(event);
   }
 
-  public getUpcomingEvents(includePast = false): Event[] {
-    if (includePast) {
-      return this.eventRepo.findAll();
-    }
-    return this.eventRepo.findUpcoming(new Date().toISOString());
+  public getUpcomingEvents(
+    includePast = false,
+    pagination?: PaginationParams,
+    sortBy: EventSortField = 'date',
+    sortOrder: SortOrder = 'asc'
+  ): PaginatedResult<Event> {
+    const all = includePast
+      ? this.eventRepo.findAll()
+      : this.eventRepo.findUpcoming(new Date().toISOString());
+
+    const sorted = this.sortEvents(all, sortBy, sortOrder);
+    const { page = 1, limit = 20 } = pagination ?? {};
+    return paginate(sorted, page, limit);
   }
 
-  public searchEvents(filters: EventSearchFilters): Event[] {
+  public searchEvents(
+    filters: EventSearchFilters,
+    pagination?: PaginationParams,
+    sortBy: EventSortField = 'date',
+    sortOrder: SortOrder = 'asc'
+  ): PaginatedResult<Event> {
     const normalized: EventSearchFilters = { ...filters };
 
     if (normalized.startDate) {
@@ -63,7 +83,25 @@ export class EventService {
       throw new ValidationError('maxPrice must be a non-negative number');
     }
 
-    return this.eventRepo.search(normalized, new Date().toISOString());
+    const all = this.eventRepo.search(normalized, new Date().toISOString());
+    const sorted = this.sortEvents(all, sortBy, sortOrder);
+    const { page = 1, limit = 20 } = pagination ?? {};
+    return paginate(sorted, page, limit);
+  }
+
+  private sortEvents(events: Event[], sortBy: EventSortField, sortOrder: SortOrder): Event[] {
+    return [...events].sort((a, b) => {
+      let cmp = 0;
+      if (sortBy === 'price') {
+        cmp = a.ticketPrice - b.ticketPrice;
+      } else if (sortBy === 'seats') {
+        cmp = a.seatsAvailable - b.seatsAvailable;
+      } else {
+        // 'date' — default
+        cmp = new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime();
+      }
+      return sortOrder === 'desc' ? -cmp : cmp;
+    });
   }
 
   public updateEvent(id: string, input: UpdateEventInput): Event {
