@@ -141,7 +141,7 @@ export function EventsDashboardPage({
   ).length;
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <main className="animate-page-enter mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       {/* Featured Cinema Spotlight Carousel Banner */}
       {!loading && events.length > 0 && (
         <HeroSpotlight
@@ -236,10 +236,11 @@ export function EventsDashboardPage({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {displayedEvents.map((event) => (
+          {displayedEvents.map((event, idx) => (
             <EventCard
               key={event.id}
               event={event}
+              index={idx}
               isAdmin={isAdmin}
               saved={isSaved(event.id)}
               onToggleSave={toggleSave}
@@ -292,11 +293,11 @@ export function EventsDashboardPage({
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#13131A] p-6 shadow-2xl space-y-4">
+          <div className="animate-modal-pop w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#13131A] p-6 shadow-2xl space-y-4">
             <h2 className="font-display text-lg font-bold text-white">Delete Event?</h2>
             <p className="text-sm text-zinc-300">
               Are you sure you want to delete <strong>{deleteTarget.name}</strong> (

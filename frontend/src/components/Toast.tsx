@@ -20,7 +20,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
         <div
           key={toast.id}
           role="status"
-          className={`pointer-events-auto flex items-start gap-3 rounded-xl border bg-[#16161F]/95 px-4 py-3.5 shadow-2xl backdrop-blur-md transition-all ${
+          className={`animate-toast-in pointer-events-auto flex items-start gap-3 rounded-xl border bg-[#16161F]/95 px-4 py-3.5 shadow-2xl backdrop-blur-md transition-all ${
             toast.type === 'success'
               ? 'border-emerald-500/40 border-l-4 border-l-emerald-500 text-zinc-100'
               : 'border-rose-500/40 border-l-4 border-l-rose-500 text-zinc-100'

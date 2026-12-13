@@ -73,7 +73,7 @@ export function AuthPage({ onNotify }: AuthPageProps) {
           </div>
         </div>
 
-        <div className="relative my-10 lg:my-0 max-w-xl space-y-8">
+        <div className="animate-fade-in-up relative my-10 lg:my-0 max-w-xl space-y-8">
           <div className="space-y-4">
             <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-amber-400">
               Concerts · Summits · Stadium Sports · Theatre
@@ -88,7 +88,7 @@ export function AuthPage({ onNotify }: AuthPageProps) {
           </div>
 
           {/* Sample Dark Cinema Ticket Preview */}
-          <div className="rounded-2xl bg-[#13131A]/95 text-zinc-100 p-5 shadow-2xl max-w-md border border-zinc-800 backdrop-blur-md">
+          <div className="ticket-shimmer relative overflow-hidden rounded-2xl bg-[#13131A]/95 text-zinc-100 p-5 shadow-2xl max-w-md border border-zinc-800 backdrop-blur-md transition-transform duration-300 hover:-translate-y-1">
             <div className="flex items-center justify-between text-[11px] font-mono-code uppercase tracking-wider text-zinc-400">
               <span>Sample Pass · CON-2026-01</span>
               <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 font-semibold text-emerald-300">

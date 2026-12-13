@@ -38,12 +38,12 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="book-modal-title"
     >
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-zinc-800 bg-[#13131A] shadow-2xl">
+      <div className="animate-modal-pop w-full max-w-md overflow-hidden rounded-2xl border border-zinc-800 bg-[#13131A] shadow-2xl">
         <div className="bg-[#09090D] px-6 py-4 border-b border-zinc-800 flex items-start justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-rose-400">

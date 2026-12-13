@@ -4,18 +4,28 @@ import { formatCurrency, formatEventDate, getCategoryStyle, isPastEvent } from '
 
 interface BookingCardProps {
   booking: BookingItem;
+  index?: number;
   cancelling: boolean;
   onCancel: (booking: BookingItem) => void;
   onViewPass?: (booking: BookingItem) => void;
 }
 
-export function BookingCard({ booking, cancelling, onCancel, onViewPass }: BookingCardProps) {
+export function BookingCard({
+  booking,
+  index = 0,
+  cancelling,
+  onCancel,
+  onViewPass,
+}: BookingCardProps) {
   const past = isPastEvent(booking.event.dateTime);
   const canCancel = booking.status === 'confirmed' && !past;
   const theme = getCategoryStyle(booking.event.category);
 
   return (
-    <article className="flex flex-col sm:flex-row justify-between gap-5 rounded-2xl border border-zinc-800/90 bg-[#13131A] p-5 shadow-lg">
+    <article
+      style={{ animationDelay: `${Math.min(index * 60, 300)}ms` }}
+      className="animate-fade-in-up flex flex-col sm:flex-row justify-between gap-5 rounded-2xl border border-zinc-800/90 bg-[#13131A] p-5 shadow-lg transition-all duration-200 hover:border-zinc-700"
+    >
       <div className="space-y-3 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <span

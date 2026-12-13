@@ -79,7 +79,7 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
   }, [bookings, statusTab, searchTerm]);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <main className="animate-page-enter mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-zinc-800">
         <div>
           <p className="font-mono-code text-xs font-semibold uppercase tracking-widest text-rose-400">
@@ -189,10 +189,11 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
         </div>
       ) : (
         <div className="space-y-4">
-          {filteredBookings.map((booking) => (
+          {filteredBookings.map((booking, idx) => (
             <BookingCard
               key={booking.id}
               booking={booking}
+              index={idx}
               cancelling={cancellingId === booking.id}
               onCancel={handleCancel}
               onViewPass={setPassTarget}

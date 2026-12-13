@@ -5,6 +5,7 @@ import { PosterArtwork } from './PosterArtwork';
 
 interface EventCardProps {
   event: EventItem;
+  index?: number;
   isAdmin: boolean;
   saved: boolean;
   onToggleSave: (eventId: string) => void;
@@ -17,6 +18,7 @@ interface EventCardProps {
 
 export function EventCard({
   event,
+  index = 0,
   isAdmin,
   saved,
   onToggleSave,
@@ -36,15 +38,20 @@ export function EventCard({
   const bookLabel = past ? 'Event Started' : soldOut ? 'Sold Out' : 'Book';
 
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#13131A] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-600">
+    <article
+      style={{ animationDelay: `${Math.min(index * 55, 330)}ms` }}
+      className="animate-fade-in-up group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#13131A] shadow-lg transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-rose-500/40 hover:shadow-[0_16px_36px_rgba(225,29,72,0.12)]"
+    >
       {/* Visual Poster Header */}
-      <div className="relative">
-        <PosterArtwork category={event.category} compact />
+      <div className="relative overflow-hidden">
+        <div className="transition-transform duration-500 ease-out group-hover:scale-105">
+          <PosterArtwork category={event.category} compact />
+        </div>
 
         {/* Overlay Badges on Poster */}
         <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
           <span
-            className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md ${theme.pill}`}
+            className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md transition-transform duration-200 group-hover:scale-[1.03] ${theme.pill}`}
           >
             {theme.label}
           </span>
@@ -54,9 +61,13 @@ export function EventCard({
             onClick={() => onToggleSave(event.id)}
             aria-label={saved ? 'Remove from saved events' : 'Save event'}
             title={saved ? 'Remove from saved' : 'Save event'}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/45 text-zinc-200 backdrop-blur-md hover:border-amber-400 hover:text-amber-300 transition-colors cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/45 text-zinc-200 backdrop-blur-md hover:border-amber-400 hover:text-amber-300 active:scale-125 transition-all duration-200 cursor-pointer"
           >
-            <Bookmark className={`h-4 w-4 ${saved ? 'fill-amber-400 text-amber-400' : ''}`} />
+            <Bookmark
+              className={`h-4 w-4 transition-transform duration-200 ${
+                saved ? 'fill-amber-400 text-amber-400 scale-110' : ''
+              }`}
+            />
           </button>
         </div>
 
@@ -91,7 +102,7 @@ export function EventCard({
             onClick={() => onViewDetails(event)}
             className="text-left cursor-pointer group/title block w-full"
           >
-            <h3 className="font-display text-lg font-bold text-white leading-snug line-clamp-2 group-hover/title:text-rose-400 transition-colors">
+            <h3 className="font-display text-lg font-bold text-white leading-snug line-clamp-2 group-hover/title:text-rose-400 transition-colors duration-200">
               {event.name}
             </h3>
           </button>
@@ -119,7 +130,11 @@ export function EventCard({
             >
               <span
                 className={`h-2 w-2 rounded-full ${
-                  soldOut ? 'bg-rose-500' : lowSeats ? 'bg-amber-400' : 'bg-emerald-400'
+                  soldOut
+                    ? 'bg-rose-500'
+                    : lowSeats
+                      ? 'bg-amber-400 animate-pulse'
+                      : 'bg-emerald-400'
                 }`}
               />
               {soldOut
@@ -156,10 +171,10 @@ export function EventCard({
               type="button"
               disabled={bookDisabled}
               onClick={() => onBook(event)}
-              className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition-all ${
+              className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 ${
                 bookDisabled
                   ? 'cursor-not-allowed bg-zinc-800/80 text-zinc-500 border border-zinc-700/60'
-                  : 'cursor-pointer bg-rose-600 text-white shadow-lg shadow-rose-950/50 hover:bg-rose-500 active:scale-[0.98]'
+                  : 'cursor-pointer bg-rose-600 text-white shadow-lg shadow-rose-950/50 hover:bg-rose-500 hover:shadow-rose-900/60 active:scale-95'
               }`}
             >
               {bookLabel}
@@ -171,7 +186,7 @@ export function EventCard({
               <button
                 type="button"
                 onClick={() => onAddSeats(event)}
-                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-2 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-2 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 active:scale-95 transition-all cursor-pointer"
               >
                 <PlusCircle className="h-3.5 w-3.5" />
                 Add Seats
@@ -179,7 +194,7 @@ export function EventCard({
               <button
                 type="button"
                 onClick={() => onEdit(event)}
-                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-zinc-800/80 border border-zinc-700/70 px-2 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition-colors cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-zinc-800/80 border border-zinc-700/70 px-2 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 active:scale-95 transition-all cursor-pointer"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 Edit
@@ -187,7 +202,7 @@ export function EventCard({
               <button
                 type="button"
                 onClick={() => onDelete(event)}
-                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-rose-500/10 border border-rose-500/25 px-2 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-rose-500/10 border border-rose-500/25 px-2 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 active:scale-95 transition-all cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Delete

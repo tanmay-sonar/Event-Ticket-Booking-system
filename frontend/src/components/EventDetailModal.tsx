@@ -37,12 +37,12 @@ export function EventDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="detail-modal-title"
     >
-      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-800 bg-[#13131A] shadow-2xl">
+      <div className="animate-modal-pop w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-800 bg-[#13131A] shadow-2xl">
         <div className="relative">
           <PosterArtwork category={event.category} compact />
           <div className="absolute inset-x-5 top-4 flex items-center justify-between gap-3">

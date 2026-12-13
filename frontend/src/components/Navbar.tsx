@@ -35,7 +35,8 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
               <span className="font-display text-xl font-bold tracking-tight text-white">
                 EventPulse
               </span>
-              <span className="hidden sm:inline-block font-mono-code text-[10px] font-semibold uppercase tracking-widest text-amber-400">
+              <span className="hidden sm:inline-flex items-center gap-1.5 font-mono-code text-[10px] font-semibold uppercase tracking-widest text-amber-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
                 Live
               </span>
             </div>

@@ -36,12 +36,12 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ticket-pass-title"
     >
-      <div className="printable-ticket relative w-full max-w-md overflow-hidden rounded-3xl border border-zinc-700 bg-[#13131A] shadow-2xl">
+      <div className="animate-modal-pop ticket-shimmer printable-ticket relative w-full max-w-md overflow-hidden rounded-3xl border border-zinc-700 bg-[#13131A] shadow-2xl">
         {/* Top Cinema Banner */}
         <div className="bg-gradient-to-r from-rose-700 to-rose-600 px-6 py-5 text-white flex items-start justify-between">
           <div>
