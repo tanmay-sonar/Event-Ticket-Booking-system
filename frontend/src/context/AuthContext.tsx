@@ -15,6 +15,12 @@ interface AuthContextValue extends AuthState {
   logout: () => void;
 }
 
+export interface AuthProviderProps {
+  children: React.ReactNode;
+  /** Called when a protected API call returns 401 (token expired / invalid). */
+  onSessionExpired?: () => void;
+}
+
 const STORAGE_KEY = 'eventpulse_auth';
 
 function loadInitialAuth(): AuthState {
@@ -31,7 +37,7 @@ function loadInitialAuth(): AuthState {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+export function AuthProvider({ children, onSessionExpired }: AuthProviderProps) {
   const [state, setState] = useState<AuthState>(loadInitialAuth);
 
   const persist = useCallback((next: AuthState) => {
@@ -64,11 +70,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [persist]);
 
   useEffect(() => {
-    apiClient.setOnUnauthorized(logout);
+    // Wire logout + optional session-expiry notification into the API client.
+    // This runs on every protected call that returns 401.
+    apiClient.setOnUnauthorized(() => {
+      logout();
+      onSessionExpired?.();
+    });
     return () => {
       apiClient.setOnUnauthorized(null);
     };
-  }, [logout]);
+  }, [logout, onSessionExpired]);
 
   return (
     <AuthContext.Provider
@@ -93,4 +104,3 @@ export function useAuth(): AuthContextValue {
   }
   return ctx;
 }
-

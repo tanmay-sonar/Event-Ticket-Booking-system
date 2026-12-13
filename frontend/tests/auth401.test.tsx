@@ -150,6 +150,13 @@ describe('Session expired banner — user sees message after 401 redirect', () =
   });
 
   it('shows "Session expired" on the login page after onUnauthorized fires', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ events: [] }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    );
+
     // Plant a valid-looking stored session so AuthContext starts authenticated
     localStorage.setItem(
       'eventpulse_auth',
@@ -159,22 +166,32 @@ describe('Session expired banner — user sees message after 401 redirect', () =
       })
     );
 
-    // Render the full App — it starts authenticated so it shows the dashboard
-    const { default: App } = await import('../src/App');
+    // Capture the handler that AuthContext registers
+    let registeredHandler: (() => void) | null = null;
+    const originalSet = apiClient.setOnUnauthorized.bind(apiClient);
+    vi.spyOn(apiClient, 'setOnUnauthorized').mockImplementation((fn) => {
+      registeredHandler = fn;
+      originalSet(fn);
+    });
 
-    let container: ReturnType<typeof render>;
+    // Render the full App — it starts authenticated
+    const { default: App } = await import('../src/App');
+    let container!: ReturnType<typeof render>;
     act(() => {
       container = render(<App />);
     });
 
-    // The app should be authenticated — login form should NOT be visible
+    // AuthContext mounts and registers its handler
     await waitFor(() => {
-      expect(screen.queryByRole('heading', { name: /sign in/i })).toBeNull();
+      expect(registeredHandler).not.toBeNull();
     });
 
-    // Fire the onUnauthorized callback (simulates an expired token 401 response)
+    // The login heading should NOT be visible while authenticated
+    expect(screen.queryByRole('heading', { name: /sign in to your account/i })).toBeNull();
+
+    // Fire the onUnauthorized callback (simulates expired-token 401)
     act(() => {
-      apiClient['_onUnauthorizedHandler']?.();
+      registeredHandler!();
     });
 
     // User should now see the login page with the Session expired banner
@@ -182,6 +199,9 @@ describe('Session expired banner — user sees message after 401 redirect', () =
       expect(screen.getByText(/session expired/i)).toBeInTheDocument();
     });
 
-    container!.unmount();
-  });
+    // localStorage must be cleared
+    expect(localStorage.getItem('eventpulse_auth')).toBeNull();
+
+    container.unmount();
+  }, 15000);
 });

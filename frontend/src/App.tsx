@@ -7,7 +7,27 @@ import { AuthPage } from './pages/AuthPage';
 import { EventsDashboardPage } from './pages/EventsDashboardPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 
-export function AppContent() {
+function AppShell() {
+  const [sessionExpired, setSessionExpired] = useState(false);
+  const handleSessionExpired = useCallback(() => setSessionExpired(true), []);
+  const handleDismissExpired = useCallback(() => setSessionExpired(false), []);
+
+  return (
+    <AuthProvider onSessionExpired={handleSessionExpired}>
+      <AppContent
+        sessionExpired={sessionExpired}
+        onDismissExpired={handleDismissExpired}
+      />
+    </AuthProvider>
+  );
+}
+
+interface AppContentProps {
+  sessionExpired: boolean;
+  onDismissExpired: () => void;
+}
+
+function AppContent({ sessionExpired, onDismissExpired }: AppContentProps) {
   const { isAuthenticated } = useAuth();
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -27,7 +47,11 @@ export function AppContent() {
   if (!isAuthenticated) {
     return (
       <>
-        <AuthPage onNotify={notify} />
+        <AuthPage
+          onNotify={notify}
+          sessionExpired={sessionExpired}
+          onDismissExpired={onDismissExpired}
+        />
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       </>
     );
@@ -58,10 +82,7 @@ export function AppContent() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
+      <AppShell />
     </BrowserRouter>
   );
 }
-

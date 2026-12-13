@@ -1,13 +1,17 @@
 import { useState } from 'react';
-import { Calendar, CheckCircle2, MapPin, Ticket } from 'lucide-react';
+import { AlertTriangle, Calendar, CheckCircle2, MapPin, Ticket, X } from 'lucide-react';
 import { PosterArtwork } from '../components/PosterArtwork';
 import { useAuth } from '../context/AuthContext';
 
 interface AuthPageProps {
   onNotify: (type: 'success' | 'error', message: string) => void;
+  /** True when the user was redirected here because their session token expired. */
+  sessionExpired?: boolean;
+  /** Called when the user dismisses the session-expired banner. */
+  onDismissExpired?: () => void;
 }
 
-export function AuthPage({ onNotify }: AuthPageProps) {
+export function AuthPage({ onNotify, sessionExpired = false, onDismissExpired }: AuthPageProps) {
   const { login, register } = useAuth();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
@@ -132,6 +136,30 @@ export function AuthPage({ onNotify }: AuthPageProps) {
       {/* Right Dark Cinema Auth Form */}
       <div className="flex w-full lg:w-[500px] items-center justify-center p-6 sm:p-10 bg-[#09090D]">
         <div className="w-full max-w-md space-y-5">
+
+          {/* Session expired banner */}
+          {sessionExpired && (
+            <div
+              role="alert"
+              className="flex items-start gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+            >
+              <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0 text-amber-400" />
+              <span className="flex-1">
+                <strong className="font-semibold">Session expired.</strong>{' '}
+                Please sign in again to continue.
+              </span>
+              {onDismissExpired && (
+                <button
+                  type="button"
+                  onClick={onDismissExpired}
+                  aria-label="Dismiss session expired message"
+                  className="text-amber-400 hover:text-amber-200 transition-colors"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+          )}
           <div className="flex rounded-xl border border-zinc-800 bg-[#13131A] p-1">
             <button
               type="button"
