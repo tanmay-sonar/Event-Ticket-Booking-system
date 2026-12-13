@@ -3,13 +3,13 @@
  *
  * When any protected API call returns 401, the user must be:
  *   1. Logged out (token cleared from localStorage)
- *   2. Shown a "Session expired" message
+ *   2. Shown a "Session expired" message on the login page
  *   3. Redirected to the login screen
  *
  * The redirect must NOT fire for a failed login attempt (which also returns 401).
  */
-import { render, waitFor } from '@testing-library/react';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { act, render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { apiClient } from '../src/api/client';
 
 // ── helpers ──────────────────────────────────────────────────────────────────
@@ -139,5 +139,49 @@ describe('AuthContext — session expiry wires through to logout', () => {
     expect(localStorage.getItem('eventpulse_auth')).toBeNull();
 
     vi.restoreAllMocks();
+  });
+});
+
+describe('Session expired banner — user sees message after 401 redirect', () => {
+  afterEach(() => {
+    localStorage.clear();
+    apiClient.setOnUnauthorized(null);
+    vi.restoreAllMocks();
+  });
+
+  it('shows "Session expired" on the login page after onUnauthorized fires', async () => {
+    // Plant a valid-looking stored session so AuthContext starts authenticated
+    localStorage.setItem(
+      'eventpulse_auth',
+      JSON.stringify({
+        token: 'fake-jwt',
+        user: { id: 'u1', name: 'Test User', email: 'test@test.com', role: 'user' },
+      })
+    );
+
+    // Render the full App — it starts authenticated so it shows the dashboard
+    const { default: App } = await import('../src/App');
+
+    let container: ReturnType<typeof render>;
+    act(() => {
+      container = render(<App />);
+    });
+
+    // The app should be authenticated — login form should NOT be visible
+    await waitFor(() => {
+      expect(screen.queryByRole('heading', { name: /sign in/i })).toBeNull();
+    });
+
+    // Fire the onUnauthorized callback (simulates an expired token 401 response)
+    act(() => {
+      apiClient['_onUnauthorizedHandler']?.();
+    });
+
+    // User should now see the login page with the Session expired banner
+    await waitFor(() => {
+      expect(screen.getByText(/session expired/i)).toBeInTheDocument();
+    });
+
+    container!.unmount();
   });
 });
