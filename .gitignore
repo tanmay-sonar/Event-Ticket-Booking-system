@@ -14,4 +14,8 @@ coverage/
 *.pdf
 .DS_Store
 Thumbs.db
+.github/
+.vscode/
+prompts/
+docs/screenshots/
 

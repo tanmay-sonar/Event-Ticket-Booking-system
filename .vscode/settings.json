@@ -1,9 +1,0 @@
-{
-  "files.exclude": {
-    "prompts": true,
-    "prompts/**": true
-  },
-  "search.exclude": {
-    "prompts/**": true
-  }
-}
