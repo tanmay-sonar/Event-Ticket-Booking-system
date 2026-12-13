@@ -61,7 +61,7 @@ export function AdminEventModal({ initialEvent, onClose, onSubmit }: AdminEventM
 
   return (
     <div
-      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-event-modal-title"

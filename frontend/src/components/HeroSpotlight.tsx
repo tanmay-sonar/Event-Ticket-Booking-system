@@ -44,14 +44,14 @@ export function HeroSpotlight({ events, onBook, onViewDetails }: HeroSpotlightPr
       onMouseLeave={() => setPaused(false)}
       className="group relative overflow-hidden rounded-3xl border border-zinc-800 bg-[#13131A] shadow-2xl transition-colors duration-300 hover:border-zinc-700"
     >
-      {/* Background Poster Atmosphere */}
+      {/* Solid Poster Surface & Scrim */}
       <div
         key={`bg-${current.id}`}
-        className="animate-spotlight-fade absolute inset-0 opacity-65 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="animate-spotlight-fade absolute inset-0 opacity-75 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       >
         <PosterArtwork category={current.category} />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#09090D] via-[#09090D]/85 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-[#09090D]/75 pointer-events-none" />
 
       <div
         key={current.id}
@@ -59,8 +59,8 @@ export function HeroSpotlight({ events, onBook, onViewDetails }: HeroSpotlightPr
       >
         <div className="space-y-4 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-              <Flame className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 border border-rose-500/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-rose-300">
+              <Flame className="h-3.5 w-3.5 text-rose-400 animate-pulse" />
               Featured Spotlight
             </span>
             <span
@@ -90,7 +90,7 @@ export function HeroSpotlight({ events, onBook, onViewDetails }: HeroSpotlightPr
               <MapPin className="h-4 w-4 text-rose-400" />
               {current.venue}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+            <span className="inline-flex items-center gap-1.5 text-emerald-400/80 font-semibold">
               <Ticket className="h-4 w-4" />
               {current.seatsAvailable} seats left
             </span>
@@ -112,14 +112,14 @@ export function HeroSpotlight({ events, onBook, onViewDetails }: HeroSpotlightPr
             <button
               type="button"
               onClick={() => onViewDetails(current)}
-              className="rounded-xl border border-zinc-700 bg-zinc-900/80 px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-zinc-800 hover:text-white active:scale-[0.97] transition-all cursor-pointer"
+              className="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-zinc-800 hover:text-white active:scale-[0.97] transition-all cursor-pointer"
             >
               Details
             </button>
             <button
               type="button"
               onClick={() => onBook(current)}
-              className="rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-950/60 hover:bg-rose-500 active:scale-[0.97] transition-all cursor-pointer"
+              className="rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-rose-500 active:scale-[0.97] transition-all cursor-pointer"
             >
               Book Now
             </button>
@@ -131,7 +131,7 @@ export function HeroSpotlight({ events, onBook, onViewDetails }: HeroSpotlightPr
                 type="button"
                 onClick={prev}
                 aria-label="Previous featured event"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900/80 text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95 transition-all cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95 transition-all cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -152,7 +152,7 @@ export function HeroSpotlight({ events, onBook, onViewDetails }: HeroSpotlightPr
                 type="button"
                 onClick={next}
                 aria-label="Next featured event"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900/80 text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95 transition-all cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95 transition-all cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>

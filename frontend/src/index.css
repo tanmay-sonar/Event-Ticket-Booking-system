@@ -112,23 +112,12 @@
   animation: toastSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.ticket-shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.14),
-    transparent
-  );
-  transform: translateX(-120%) skewX(-18deg);
-  pointer-events: none;
+.ticket-shimmer {
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.ticket-shimmer:hover::after {
-  animation: shimmerSweep 0.85s ease-out;
+.ticket-shimmer:hover {
+  border-color: rgba(244, 63, 94, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

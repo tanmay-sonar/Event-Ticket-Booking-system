@@ -38,7 +38,7 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
 
   return (
     <div
-      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="book-modal-title"
@@ -74,7 +74,7 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
               <label htmlFor="ticket-qty" className="text-sm font-semibold text-zinc-100">
                 Select Tickets
               </label>
-              <span className="text-xs font-semibold text-emerald-400">
+              <span className="text-xs font-semibold text-emerald-400/80">
                 {maxSeats} seats available
               </span>
             </div>
@@ -139,18 +139,18 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
             </div>
             <div className="flex items-center justify-between text-xs text-zinc-400">
               <span>Booking &amp; convenience fee</span>
-              <span className="font-semibold text-emerald-400">Rs. 0 (Free)</span>
+              <span className="font-semibold text-zinc-200">Rs. 0 (Free)</span>
             </div>
             <div className="pt-2.5 border-t border-dashed border-zinc-700 flex items-center justify-between">
               <span className="text-sm font-bold text-white">Total Payable</span>
-              <span className="font-display text-2xl font-bold text-amber-400">
+              <span className="font-display text-2xl font-bold text-rose-400">
                 {formatCurrency(totalPrice)}
               </span>
             </div>
           </div>
 
           <p className="flex items-center gap-1.5 text-[11px] text-zinc-400">
-            <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+            <ShieldCheck className="h-4 w-4 text-rose-400 shrink-0" />
             Free cancellation anytime before the event starts.
           </p>
 

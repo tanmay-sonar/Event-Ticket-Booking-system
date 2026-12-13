@@ -103,7 +103,7 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
             </p>
           </div>
           <div className="rounded-xl border border-zinc-800 bg-[#13131A] px-4 py-2.5 text-center">
-            <p className="font-display text-xl font-bold text-amber-400">
+            <p className="font-display text-xl font-bold text-rose-400">
               {formatCurrency(totalSpent)}
             </p>
             <p className="font-mono-code text-[10px] uppercase tracking-wider text-zinc-400">

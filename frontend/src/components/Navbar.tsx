@@ -24,18 +24,18 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090D]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-zinc-800 bg-[#09090D]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-600 to-rose-700 shadow-lg shadow-rose-900/40">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-600">
               <Ticket className="h-5 w-5 text-white" />
             </div>
             <div className="flex items-baseline gap-2">
               <span className="font-display text-xl font-bold tracking-tight text-white">
                 EventPulse
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 font-mono-code text-[10px] font-semibold uppercase tracking-widest text-amber-400">
+              <span className="hidden sm:inline-flex items-center gap-1.5 font-mono-code text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
                 Live
               </span>
@@ -79,7 +79,7 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
                 <p className="text-[11px] text-zinc-400 leading-tight">{user.email}</p>
               </div>
               {isAdmin && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                <span className="inline-flex items-center gap-1 rounded-md bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[11px] font-semibold text-rose-300">
                   <ShieldCheck className="h-3 w-3" />
                   Admin
                 </span>

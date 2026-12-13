@@ -35,7 +35,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
 
   return (
     <div
-      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-seats-modal-title"
@@ -43,7 +43,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
       <div className="animate-modal-pop w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#13131A] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-rose-400">
               <PlusCircle className="h-3.5 w-3.5" />
               Seat Inventory
             </span>
@@ -74,7 +74,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
                 onClick={() => setSeats(String(preset))}
                 className={`flex-1 rounded-lg border py-1.5 text-xs font-semibold cursor-pointer ${
                   seats === String(preset)
-                    ? 'border-emerald-500 bg-emerald-600 text-white'
+                    ? 'border-rose-500 bg-rose-600 text-white'
                     : 'border-zinc-800 bg-[#09090D] text-zinc-300 hover:border-zinc-600'
                 }`}
               >
@@ -95,7 +95,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
               required
               value={seats}
               onChange={(e) => setSeats(e.target.value)}
-              className="w-full rounded-xl border border-zinc-800 bg-[#09090D] px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-zinc-800 bg-[#09090D] px-3 py-2 text-sm text-white focus:border-rose-500 focus:outline-none"
             />
           </div>
 
@@ -116,7 +116,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 disabled:opacity-50 cursor-pointer"
             >
               {submitting ? 'Updating...' : 'Add Seats'}
             </button>

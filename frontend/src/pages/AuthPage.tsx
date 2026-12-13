@@ -61,17 +61,17 @@ export function AuthPage({ onNotify, sessionExpired = false, onDismissExpired }:
         <div className="absolute inset-0 opacity-75">
           <PosterArtwork category="concert" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#09090D]/90 via-[#09090D]/70 to-[#1A0910]/85 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#09090D]/80 pointer-events-none" />
 
         <div className="relative flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-600 shadow-lg shadow-rose-950/60">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-600">
             <Ticket className="h-5 w-5 text-white" />
           </div>
           <div>
             <span className="font-display text-xl font-bold tracking-tight text-white">
               EventPulse
             </span>
-            <span className="ml-2 font-mono-code text-[10px] uppercase tracking-widest text-amber-400">
+            <span className="ml-2 font-mono-code text-[10px] uppercase tracking-widest text-zinc-400">
               Live
             </span>
           </div>
@@ -79,7 +79,7 @@ export function AuthPage({ onNotify, sessionExpired = false, onDismissExpired }:
 
         <div className="animate-fade-in-up relative my-10 lg:my-0 max-w-xl space-y-8">
           <div className="space-y-4">
-            <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-amber-400">
+            <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-rose-400">
               Concerts · Summits · Stadium Sports · Theatre
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]">
@@ -92,10 +92,10 @@ export function AuthPage({ onNotify, sessionExpired = false, onDismissExpired }:
           </div>
 
           {/* Sample Dark Cinema Ticket Preview */}
-          <div className="ticket-shimmer relative overflow-hidden rounded-2xl bg-[#13131A]/95 text-zinc-100 p-5 shadow-2xl max-w-md border border-zinc-800 backdrop-blur-md transition-transform duration-300 hover:-translate-y-1">
+          <div className="ticket-shimmer relative overflow-hidden rounded-2xl bg-[#13131A] text-zinc-100 p-5 shadow-2xl max-w-md border border-zinc-800 transition-transform duration-300 hover:-translate-y-1">
             <div className="flex items-center justify-between text-[11px] font-mono-code uppercase tracking-wider text-zinc-400">
               <span>Sample Pass · CON-2026-01</span>
-              <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 font-semibold text-emerald-300">
+              <span className="rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 font-semibold text-zinc-200">
                 Instant E-Ticket
               </span>
             </div>
@@ -118,10 +118,10 @@ export function AuthPage({ onNotify, sessionExpired = false, onDismissExpired }:
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                   Ticket Fare
                 </p>
-                <p className="font-display text-xl font-bold text-amber-400">Rs. 2,499</p>
+                <p className="font-display text-xl font-bold text-rose-400">Rs. 2,499</p>
               </div>
               <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 text-rose-400" />
                 Zero Convenience Fee
               </div>
             </div>
@@ -318,10 +318,10 @@ export function AuthPage({ onNotify, sessionExpired = false, onDismissExpired }:
               <button
                 type="button"
                 onClick={() => quickFillDemo('admin@eventpulse.com', 'Admin@123')}
-                className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-left hover:border-amber-400/60 transition-colors cursor-pointer"
+                className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-left hover:border-rose-400/60 transition-colors cursor-pointer"
               >
-                <p className="text-xs font-bold text-amber-300">Demo Admin</p>
-                <p className="text-[11px] text-amber-200/70 truncate">admin@eventpulse.com</p>
+                <p className="text-xs font-bold text-rose-300">Demo Admin</p>
+                <p className="text-[11px] text-zinc-400 truncate">admin@eventpulse.com</p>
               </button>
             </div>
           </div>

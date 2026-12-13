@@ -84,11 +84,11 @@ export function EventFilters({
             onClick={onToggleSavedOnly}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 cursor-pointer border ${
               savedOnly
-                ? 'bg-amber-500 text-zinc-950 border-amber-400'
+                ? 'bg-rose-600 text-white border-rose-500'
                 : 'bg-[#13131A] text-zinc-300 border-zinc-800 hover:border-zinc-600'
             }`}
           >
-            <Bookmark className={`h-3.5 w-3.5 ${savedOnly ? 'fill-zinc-950' : ''}`} />
+            <Bookmark className={`h-3.5 w-3.5 ${savedOnly ? 'fill-white' : ''}`} />
             <span>Saved ({savedCount})</span>
           </button>
         </div>

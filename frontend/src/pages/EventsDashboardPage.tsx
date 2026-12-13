@@ -167,18 +167,18 @@ export function EventsDashboardPage({
             <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
               Open Capacity
             </p>
-            <p className="mt-0.5 font-display text-xl font-bold text-emerald-400">
+            <p className="mt-0.5 font-display text-xl font-bold text-white">
               {totalSeatsOpen} seats
             </p>
           </div>
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+          <div className="rounded-xl border border-amber-500/25 bg-[#13131A] px-4 py-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-300/80">
               Low Stock (≤ 20)
             </p>
-            <p className="mt-0.5 font-display text-xl font-bold text-amber-200">{lowStockCount}</p>
+            <p className="mt-0.5 font-display text-xl font-bold text-amber-200/90">{lowStockCount}</p>
           </div>
-          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-300">
+          <div className="rounded-xl border border-rose-500/25 bg-[#13131A] px-4 py-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-300/85">
               Sold Out Alerts
             </p>
             <p className="mt-0.5 font-display text-xl font-bold text-rose-200">{soldOutCount}</p>
@@ -293,7 +293,7 @@ export function EventsDashboardPage({
 
       {deleteTarget && (
         <div
-          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           role="dialog"
           aria-modal="true"
         >

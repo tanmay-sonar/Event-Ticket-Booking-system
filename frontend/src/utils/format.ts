@@ -35,34 +35,34 @@ export function isPastEvent(isoString: string): boolean {
 export interface CategoryTheme {
   label: string;
   pill: string;
-  posterGradient: string;
-  glowColor: string;
+  surfaceBg: string;
+  strokeColor: string;
 }
 
 export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   concert: {
     label: 'Concert',
-    pill: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
-    posterGradient: 'from-[#3B0A18] via-[#1C0B16] to-[#111118]',
-    glowColor: '#E11D48',
+    pill: 'bg-zinc-900 text-rose-300 border-rose-500/35',
+    surfaceBg: 'bg-[#171218]',
+    strokeColor: '#E11D48',
   },
   conference: {
     label: 'Conference',
-    pill: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
-    posterGradient: 'from-[#0D213F] via-[#11172A] to-[#111118]',
-    glowColor: '#0EA5E9',
+    pill: 'bg-zinc-900 text-zinc-200 border-zinc-700',
+    surfaceBg: 'bg-[#14141C]',
+    strokeColor: '#71717A',
   },
   sports: {
     label: 'Sports',
-    pill: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-    posterGradient: 'from-[#0A2E22] via-[#0E1E19] to-[#111118]',
-    glowColor: '#10B981',
+    pill: 'bg-zinc-900 text-zinc-200 border-zinc-700',
+    surfaceBg: 'bg-[#15151C]',
+    strokeColor: '#A1A1AA',
   },
   theatre: {
     label: 'Theatre',
-    pill: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-    posterGradient: 'from-[#3B2108] via-[#20140A] to-[#111118]',
-    glowColor: '#F59E0B',
+    pill: 'bg-zinc-900 text-rose-300 border-rose-500/35',
+    surfaceBg: 'bg-[#181216]',
+    strokeColor: '#FB7185',
   },
 };
 
@@ -70,9 +70,9 @@ export function getCategoryStyle(category: string): CategoryTheme {
   return (
     CATEGORY_THEMES[category.toLowerCase()] ?? {
       label: category.charAt(0).toUpperCase() + category.slice(1),
-      pill: 'bg-zinc-700/40 text-zinc-200 border-zinc-600/60',
-      posterGradient: 'from-[#22222E] via-[#15151E] to-[#111118]',
-      glowColor: '#A1A1AA',
+      pill: 'bg-zinc-900 text-zinc-200 border-zinc-700',
+      surfaceBg: 'bg-[#14141C]',
+      strokeColor: '#71717A',
     }
   );
 }

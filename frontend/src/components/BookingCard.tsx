@@ -31,7 +31,7 @@ export function BookingCard({
           <span
             className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${
               booking.status === 'confirmed'
-                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                ? 'bg-emerald-500/10 text-emerald-300/85 border-emerald-500/25'
                 : 'bg-zinc-800 text-zinc-400 border-zinc-700'
             }`}
           >
@@ -72,7 +72,7 @@ export function BookingCard({
               {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
             </span>
           </div>
-          <p className="font-display text-xl font-bold text-amber-400 mt-0.5">
+          <p className="font-display text-xl font-bold text-white mt-0.5">
             {formatCurrency(booking.totalPrice)}
           </p>
         </div>

@@ -37,7 +37,7 @@ export function EventDetailModal({
 
   return (
     <div
-      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="detail-modal-title"
@@ -48,18 +48,18 @@ export function EventDetailModal({
           <div className="absolute inset-x-5 top-4 flex items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide backdrop-blur-md ${theme.pill}`}
+                className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${theme.pill}`}
               >
                 {theme.label}
               </span>
               <button
                 type="button"
                 onClick={copyCode}
-                className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-black/60 px-2 py-0.5 font-mono-code text-xs text-zinc-200 hover:border-zinc-500 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-[#09090D] px-2 py-0.5 font-mono-code text-xs text-zinc-200 hover:border-zinc-500 cursor-pointer"
               >
                 {event.eventCode}
                 {copied ? (
-                  <Check className="h-3 w-3 text-emerald-400" />
+                  <Check className="h-3 w-3 text-emerald-400/80" />
                 ) : (
                   <Copy className="h-3 w-3 text-zinc-400" />
                 )}
@@ -71,15 +71,15 @@ export function EventDetailModal({
                 type="button"
                 onClick={() => onToggleSave(event.id)}
                 aria-label={saved ? 'Remove from saved events' : 'Save event'}
-                className="rounded-lg border border-zinc-700 bg-black/55 p-2 text-zinc-200 hover:text-amber-300 cursor-pointer"
+                className="rounded-lg border border-zinc-700 bg-[#09090D] p-2 text-zinc-200 hover:text-rose-400 cursor-pointer"
               >
-                <Bookmark className={`h-4 w-4 ${saved ? 'fill-amber-400 text-amber-400' : ''}`} />
+                <Bookmark className={`h-4 w-4 ${saved ? 'fill-rose-500 text-rose-500' : ''}`} />
               </button>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="rounded-lg border border-zinc-700 bg-black/55 p-2 text-zinc-300 hover:text-white cursor-pointer"
+                className="rounded-lg border border-zinc-700 bg-[#09090D] p-2 text-zinc-300 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -140,7 +140,7 @@ export function EventDetailModal({
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                   Ticket Price
                 </p>
-                <p className="text-sm font-bold text-amber-400">
+                <p className="text-sm font-bold text-rose-400">
                   {formatCurrency(event.ticketPrice)}
                 </p>
               </div>

@@ -36,14 +36,14 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
 
   return (
     <div
-      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ticket-pass-title"
     >
       <div className="animate-modal-pop ticket-shimmer printable-ticket relative w-full max-w-md overflow-hidden rounded-3xl border border-zinc-700 bg-[#13131A] shadow-2xl">
         {/* Top Cinema Banner */}
-        <div className="bg-gradient-to-r from-rose-700 to-rose-600 px-6 py-5 text-white flex items-start justify-between">
+        <div className="bg-rose-600 px-6 py-5 text-white flex items-start justify-between">
           <div>
             <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] uppercase tracking-widest text-rose-100">
               <Ticket className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
               <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                 Amount Paid
               </p>
-              <p className="mt-0.5 font-display text-sm font-bold text-amber-400">
+              <p className="mt-0.5 font-display text-sm font-bold text-rose-400">
                 {formatCurrency(booking.totalPrice)}
               </p>
             </div>
@@ -141,7 +141,7 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
               <p className="font-mono-code text-xs font-bold text-white break-all">
                 {booking.id.slice(0, 18).toUpperCase()}
               </p>
-              <p className="text-[11px] text-emerald-400 font-semibold">
+              <p className="text-[11px] text-emerald-400/80 font-semibold">
                 Verified · {booking.status.toUpperCase()}
               </p>
             </div>
