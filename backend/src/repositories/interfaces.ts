@@ -20,6 +20,13 @@ export interface IEventRepository {
   update(event: Event): Event;
   delete(id: string): boolean;
   updateSeats(id: string, newSeatsAvailable: number, updatedAt: string): Event;
+  /**
+   * Atomically decrements seats_available by `tickets` only when
+   * seats_available >= tickets (single UPDATE WHERE seats_available >= tickets).
+   * Returns the updated Event on success, null when the condition was not met
+   * (not enough seats — treat as race-condition rejection).
+   */
+  atomicDecrementSeats(id: string, tickets: number, updatedAt: string): Event | null;
 }
 
 export interface IBookingRepository {

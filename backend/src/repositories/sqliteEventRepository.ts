@@ -18,7 +18,7 @@ interface EventRow {
 }
 
 export class SqliteEventRepository implements IEventRepository {
-  constructor(private readonly db: AppDatabase) {}
+  constructor(private readonly db: AppDatabase) { }
 
   private mapRow(row: EventRow): Event {
     return {
@@ -175,6 +175,27 @@ export class SqliteEventRepository implements IEventRepository {
       throw new Error(`Event ${id} disappeared during seat update`);
     }
     return updated;
+  }
+
+  /**
+   * Atomically decrements seats_available by `tickets` using a single
+   * UPDATE ... WHERE id = ? AND seats_available >= ? statement.
+   * Returns the updated event if the row was affected, null if not enough seats
+   * (the calling service should raise a ValidationError in that case).
+   */
+  public atomicDecrementSeats(id: string, tickets: number, updatedAt: string): Event | null {
+    const result = this.db.raw
+      .prepare(
+        'UPDATE events SET seats_available = seats_available - ?, updated_at = ? WHERE id = ? AND seats_available >= ?'
+      )
+      .run(tickets, updatedAt, id, tickets);
+
+    if (Number(result.changes) === 0) {
+      // Either the event doesn't exist or seats_available < tickets
+      return null;
+    }
+
+    return this.findById(id);
   }
 }
 

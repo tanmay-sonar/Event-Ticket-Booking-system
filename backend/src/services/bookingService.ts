@@ -24,6 +24,7 @@ export class BookingService {
     const tickets = requirePositiveWholeNumber(rawTickets, 'Number of tickets');
 
     return this.txRunner.transaction(() => {
+      // Read the event first (for dateTime validation and price snapshot)
       const event = this.eventRepo.findById(eventId);
       if (!event) {
         throw new NotFoundError(`Event '${eventId}' not found`);
@@ -33,6 +34,8 @@ export class BookingService {
         throw new ValidationError('Cannot book tickets for a past or already started event');
       }
 
+      // Upfront seat check for a clear error message (the atomic step below
+      // is the real guard; this provides a better error when obviously over-booking)
       if (tickets > event.seatsAvailable) {
         throw new ValidationError(
           `Requested ${tickets} ticket(s), but only ${event.seatsAvailable} seat(s) available`
@@ -40,7 +43,15 @@ export class BookingService {
       }
 
       const now = new Date().toISOString();
-      this.eventRepo.updateSeats(event.id, event.seatsAvailable - tickets, now);
+
+      // Atomic decrement: UPDATE ... WHERE seats_available >= tickets
+      // Returns null if another concurrent booking already claimed the seats
+      const updatedEvent = this.eventRepo.atomicDecrementSeats(event.id, tickets, now);
+      if (!updatedEvent) {
+        throw new ValidationError(
+          `Not enough seats available. Another booking may have just claimed them.`
+        );
+      }
 
       const booking: Booking = {
         id: uuidv4(),
