@@ -22,6 +22,7 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
   const [statusTab, setStatusTab] = useState<BookingFilterTab>('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [passTarget, setPassTarget] = useState<BookingItem | null>(null);
+  const [cancelTarget, setCancelTarget] = useState<BookingItem | null>(null);
 
   const loadBookings = useCallback(async () => {
     if (!token) return;
@@ -40,12 +41,13 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
     void loadBookings();
   }, [loadBookings]);
 
-  const handleCancel = async (booking: BookingItem) => {
-    if (!token) return;
-    setCancellingId(booking.id);
+  const handleConfirmCancel = async () => {
+    if (!token || !cancelTarget) return;
+    setCancellingId(cancelTarget.id);
     try {
-      await apiClient.cancelBooking(token, booking.id);
-      onNotify('success', `Cancelled booking for ${booking.event.name}`);
+      await apiClient.cancelBooking(token, cancelTarget.id);
+      onNotify('success', `Cancelled booking for ${cancelTarget.event.name}`);
+      setCancelTarget(null);
       await loadBookings();
     } catch (err) {
       onNotify('error', err instanceof Error ? err.message : 'Could not cancel booking');
@@ -195,7 +197,7 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
               booking={booking}
               index={idx}
               cancelling={cancellingId === booking.id}
-              onCancel={handleCancel}
+              onCancel={setCancelTarget}
               onViewPass={setPassTarget}
             />
           ))}
@@ -208,6 +210,47 @@ export function MyBookingsPage({ onNotify }: MyBookingsPageProps) {
           attendeeName={user?.name ?? 'Guest'}
           onClose={() => setPassTarget(null)}
         />
+      )}
+
+      {cancelTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cancel-booking-title"
+        >
+          <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-[#13131A] p-6 shadow-2xl space-y-4">
+            <h2 id="cancel-booking-title" className="font-display text-lg font-bold text-white">
+              Cancel Booking?
+            </h2>
+            <p className="text-sm text-zinc-300">
+              Are you sure you want to cancel your{' '}
+              <strong>
+                {cancelTarget.tickets} {cancelTarget.tickets === 1 ? 'ticket' : 'tickets'}
+              </strong>{' '}
+              for <strong>{cancelTarget.event.name}</strong> ({formatCurrency(cancelTarget.totalPrice)})?
+              Your seats will be returned to the event.
+            </p>
+            <div className="flex items-center justify-end gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setCancelTarget(null)}
+                disabled={cancellingId === cancelTarget.id}
+                className="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-300 hover:bg-zinc-800 cursor-pointer"
+              >
+                Keep Booking
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmCancel}
+                disabled={cancellingId === cancelTarget.id}
+                className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 disabled:opacity-50 cursor-pointer"
+              >
+                {cancellingId === cancelTarget.id ? 'Cancelling...' : 'Confirm Cancellation'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </main>
   );
