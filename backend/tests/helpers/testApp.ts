@@ -30,6 +30,8 @@ export function createTestContext(): TestContext {
     // Low login limit so the security test triggers 429 with 20 rapid requests.
     loginRateLimitMax: 10,
     authRateLimitWindowMs: 60 * 1000,
+    // Silence Morgan in tests
+    logStream: null,
   });
 
   return {

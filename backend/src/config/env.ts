@@ -15,6 +15,12 @@ export interface AppConfig {
   authRateLimitMax: number;
   /** Max requests for login specifically (brute-force protection). Lower than general auth. */
   loginRateLimitMax: number;
+  /**
+   * Optional writable stream for Morgan request logs.
+   * Pass null to silence logging (useful in tests).
+   * Defaults to process.stdout in production.
+   */
+  logStream: NodeJS.WritableStream | null;
 }
 
 export function getConfig(): AppConfig {
@@ -28,6 +34,7 @@ export function getConfig(): AppConfig {
     authRateLimitWindowMs: Number(process.env.AUTH_RATE_LIMIT_WINDOW_MS ?? 15 * 60 * 1000),
     authRateLimitMax: Number(process.env.AUTH_RATE_LIMIT_MAX ?? 100),
     loginRateLimitMax: Number(process.env.LOGIN_RATE_LIMIT_MAX ?? 20),
+    logStream: process.stdout,
   };
 }
 

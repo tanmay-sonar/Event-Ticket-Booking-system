@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express, { Express } from 'express';
 import helmet from 'helmet';
+import morgan from 'morgan';
 import { rateLimit } from 'express-rate-limit';
 import { AppConfig, getConfig } from './config/env';
 import { AppDatabase } from './db/database';
@@ -59,8 +60,12 @@ export function createApp(db: AppDatabase, customConfig?: Partial<AppConfig>): E
     message: { error: 'Too many requests, please try again later.' },
   });
 
-  // ── Body parsing ──────────────────────────────────────────────────────────
+  // ── Body parsing & logging ────────────────────────────────────────────────
   app.use(express.json());
+  // Morgan request logging: skip when logStream is null (silent in tests)
+  if (config.logStream) {
+    app.use(morgan('combined', { stream: config.logStream }));
+  }
 
   // ── Health check (public, no rate limit) ──────────────────────────────────
   app.get('/health', (_req, res) => {
