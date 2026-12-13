@@ -1,40 +1,23 @@
-import { NextFunction, Response, Router } from 'express';
-import { UnauthorizedError } from '../domain/errors';
+import { Response, Router } from 'express';
+import { createBookingController } from '../controllers/bookingController';
 import { AuthenticatedRequest } from '../middleware/authMiddleware';
 import { BookingService } from '../services/bookingService';
 
 export function createBookingRouter(
   bookingService: BookingService,
-  authenticate: (req: AuthenticatedRequest, res: Response, next: NextFunction) => void
+  authenticate: (req: AuthenticatedRequest, res: Response, next: Parameters<typeof authenticate>[2]) => void
 ): Router {
   const router = Router();
+  const ctrl = createBookingController(bookingService);
 
   router.use(authenticate);
 
-  router.get('/me', (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
-    try {
-      if (!req.user) {
-        throw new UnauthorizedError();
-      }
-      const bookings = bookingService.getUserBookings(req.user.userId);
-      res.status(200).json({ bookings });
-    } catch (err) {
-      next(err);
-    }
-  });
-
-  router.post('/:id/cancel', (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
-    try {
-      if (!req.user) {
-        throw new UnauthorizedError();
-      }
-      const booking = bookingService.cancelBooking(req.user.userId, String(req.params.id));
-      res.status(200).json(booking);
-    } catch (err) {
-      next(err);
-    }
-  });
+  router.get('/me', (req, res, next) =>
+    ctrl.myBookings(req as AuthenticatedRequest, res, next)
+  );
+  router.post('/:id/cancel', (req, res, next) =>
+    ctrl.cancel(req as AuthenticatedRequest, res, next)
+  );
 
   return router;
 }
-
