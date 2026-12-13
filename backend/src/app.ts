@@ -2,9 +2,11 @@ import cors from 'cors';
 import express, { Express } from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import swaggerUi from 'swagger-ui-express';
 import { rateLimit } from 'express-rate-limit';
 import { AppConfig, getConfig } from './config/env';
 import { AppDatabase } from './db/database';
+import { openApiSpec } from './docs/openapi';
 import { createAuthenticateMiddleware } from './middleware/authMiddleware';
 import { errorHandler } from './middleware/errorHandler';
 import { SqliteBookingRepository } from './repositories/sqliteBookingRepository';
@@ -68,10 +70,14 @@ export function createApp(db: AppDatabase, customConfig?: Partial<AppConfig>): E
     app.use(morgan('combined', { stream: config.logStream }));
   }
 
-  // ── Health check (public, no rate limit) ──────────────────────────────────
+  // ── Health check & API Docs (public, no rate limit) ───────────────────────
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
   });
+  app.get('/api-docs/swagger.json', (_req, res) => {
+    res.json(openApiSpec);
+  });
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
   // ── Repositories / Services / Middleware ──────────────────────────────────
   const userRepo = new SqliteUserRepository(db);

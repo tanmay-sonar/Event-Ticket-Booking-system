@@ -1,11 +1,11 @@
-import { Response, Router } from 'express';
+import { NextFunction, Response, Router } from 'express';
 import { createAdminController } from '../controllers/adminController';
 import { AuthenticatedRequest, requireAdmin } from '../middleware/authMiddleware';
 import { BookingService } from '../services/bookingService';
 
 export function createAdminRouter(
   bookingService: BookingService,
-  authenticate: (req: AuthenticatedRequest, res: Response, next: Parameters<typeof authenticate>[2]) => void
+  authenticate: (req: AuthenticatedRequest, res: Response, next: NextFunction) => void
 ): Router {
   const router = Router();
   const ctrl = createAdminController(bookingService);
