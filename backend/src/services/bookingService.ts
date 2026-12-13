@@ -68,6 +68,10 @@ export class BookingService {
     });
   }
 
+  public getAdminStats() {
+    return this.bookingRepo.getAdminStats();
+  }
+
   public getUserBookings(
     userId: string,
     pagination?: PaginationParams

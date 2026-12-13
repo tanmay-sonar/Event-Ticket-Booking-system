@@ -98,5 +98,49 @@ export class SqliteBookingRepository implements IBookingRepository {
     }
     return updated;
   }
+
+  public getAdminStats() {
+    // Aggregate confirmed bookings only
+    const totals = this.db.raw
+      .prepare(
+        `SELECT
+           COUNT(*)        AS totalBookings,
+           COALESCE(SUM(total_price), 0) AS totalRevenue
+         FROM bookings
+         WHERE status = 'confirmed'`
+      )
+      .get() as { totalBookings: number; totalRevenue: number };
+
+    const perEvent = this.db.raw
+      .prepare(
+        `SELECT
+           b.event_id       AS eventId,
+           e.event_code     AS eventCode,
+           e.name           AS eventName,
+           SUM(b.tickets)   AS seatsSold
+         FROM bookings b
+         INNER JOIN events e ON e.id = b.event_id
+         WHERE b.status = 'confirmed'
+         GROUP BY b.event_id, e.event_code, e.name
+         ORDER BY seatsSold DESC`
+      )
+      .all() as unknown as Array<{
+        eventId: string;
+        eventCode: string;
+        eventName: string;
+        seatsSold: number;
+      }>;
+
+    return {
+      totalBookings: Number(totals.totalBookings),
+      totalRevenue: Math.round(Number(totals.totalRevenue) * 100) / 100,
+      seatsSoldPerEvent: perEvent.map((r) => ({
+        eventId: r.eventId,
+        eventCode: r.eventCode,
+        eventName: r.eventName,
+        seatsSold: Number(r.seatsSold),
+      })),
+    };
+  }
 }
 

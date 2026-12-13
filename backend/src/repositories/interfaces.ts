@@ -1,5 +1,16 @@
 import { Booking, BookingStatus, BookingWithEvent, Event, EventSearchFilters, User } from '../domain/types';
 
+export interface AdminStats {
+  totalBookings: number;
+  totalRevenue: number;
+  seatsSoldPerEvent: Array<{
+    eventId: string;
+    eventCode: string;
+    eventName: string;
+    seatsSold: number;
+  }>;
+}
+
 export interface ITransactionRunner {
   transaction<T>(work: () => T): T;
 }
@@ -34,6 +45,7 @@ export interface IBookingRepository {
   findById(id: string): Booking | null;
   findByUserIdWithEvents(userId: string): BookingWithEvent[];
   updateStatus(id: string, status: BookingStatus): Booking;
+  getAdminStats(): AdminStats;
 }
 
 

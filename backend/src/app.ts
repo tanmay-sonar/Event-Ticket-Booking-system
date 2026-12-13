@@ -10,6 +10,7 @@ import { errorHandler } from './middleware/errorHandler';
 import { SqliteBookingRepository } from './repositories/sqliteBookingRepository';
 import { SqliteEventRepository } from './repositories/sqliteEventRepository';
 import { SqliteUserRepository } from './repositories/sqliteUserRepository';
+import { createAdminRouter } from './routes/adminRoutes';
 import { createAuthRouter } from './routes/authRoutes';
 import { createBookingRouter } from './routes/bookingRoutes';
 import { createEventRouter } from './routes/eventRoutes';
@@ -86,6 +87,7 @@ export function createApp(db: AppDatabase, customConfig?: Partial<AppConfig>): E
   app.use('/api/auth', createAuthRouter(authService, loginLimiter, registerLimiter));
   app.use('/api/events', apiLimiter, createEventRouter(eventService, bookingService, authenticate));
   app.use('/api/bookings', apiLimiter, createBookingRouter(bookingService, authenticate));
+  app.use('/api/admin', apiLimiter, createAdminRouter(bookingService, authenticate));
 
   // ── Error handler (must be last) ─────────────────────────────────────────
   app.use(errorHandler);
