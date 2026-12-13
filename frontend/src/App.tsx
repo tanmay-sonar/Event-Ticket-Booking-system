@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { ToastContainer, ToastMessage } from './components/Toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { AdminStatsPage } from './pages/AdminStatsPage';
 import { AuthPage } from './pages/AuthPage';
 import { EventsDashboardPage } from './pages/EventsDashboardPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
@@ -72,6 +73,7 @@ function AppContent({ sessionExpired, onDismissExpired }: AppContentProps) {
           }
         />
         <Route path="/bookings" element={<MyBookingsPage onNotify={notify} />} />
+        <Route path="/admin/stats" element={<AdminStatsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />

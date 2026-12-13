@@ -70,3 +70,16 @@ export interface BookingItem {
   };
 }
 
+export interface EventSeatsSold {
+  eventId: string;
+  eventCode: string;
+  eventName: string;
+  seatsSold: number;
+}
+
+export interface AdminStats {
+  totalBookings: number;
+  totalRevenue: number;
+  seatsSoldPerEvent: EventSeatsSold[];
+}
+

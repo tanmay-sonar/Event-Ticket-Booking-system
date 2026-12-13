@@ -1,4 +1,4 @@
-import { CalendarDays, LogOut, Plus, ShieldCheck, Ticket } from 'lucide-react';
+import { BarChart3, CalendarDays, LogOut, Plus, ShieldCheck, Ticket } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -51,6 +51,12 @@ export function Navbar({ onOpenCreateEvent }: NavbarProps) {
               <Ticket className="h-4 w-4" />
               <span>My Bookings</span>
             </Link>
+            {isAdmin && (
+              <Link to="/admin/stats" className={navLinkClass('/admin/stats')}>
+                <BarChart3 className="h-4 w-4" />
+                <span>Analytics</span>
+              </Link>
+            )}
           </nav>
         </div>
 

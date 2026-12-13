@@ -1,4 +1,5 @@
 import {
+  AdminStats,
   AuthResponse,
   BookingItem,
   EventFormInput,
@@ -161,6 +162,10 @@ export const apiClient = {
       },
       token
     );
+  },
+
+  getAdminStats(token: string) {
+    return request<AdminStats>('/admin/stats', {}, token);
   },
 };
 
