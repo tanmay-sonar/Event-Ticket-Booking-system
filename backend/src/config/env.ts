@@ -9,6 +9,12 @@ export interface AppConfig {
   databasePath: string;
   corsOrigin: string;
   adminInviteCode: string;
+  /** Rate limit window in ms for auth routes. Default: 15 min. Override in tests. */
+  authRateLimitWindowMs: number;
+  /** Max requests per window for auth routes. Set low in tests to trigger 429 easily. */
+  authRateLimitMax: number;
+  /** Max requests for login specifically (brute-force protection). Lower than general auth. */
+  loginRateLimitMax: number;
 }
 
 export function getConfig(): AppConfig {
@@ -19,6 +25,9 @@ export function getConfig(): AppConfig {
     databasePath: process.env.DATABASE_PATH ?? './data/event-booking.db',
     corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
     adminInviteCode: process.env.ADMIN_INVITE_CODE ?? 'EVENTHUB-ADMIN-2026',
+    authRateLimitWindowMs: Number(process.env.AUTH_RATE_LIMIT_WINDOW_MS ?? 15 * 60 * 1000),
+    authRateLimitMax: Number(process.env.AUTH_RATE_LIMIT_MAX ?? 100),
+    loginRateLimitMax: Number(process.env.LOGIN_RATE_LIMIT_MAX ?? 20),
   };
 }
 

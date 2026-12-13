@@ -1,5 +1,7 @@
 import cors from 'cors';
 import express, { Express } from 'express';
+import helmet from 'helmet';
+import { rateLimit } from 'express-rate-limit';
 import { AppConfig, getConfig } from './config/env';
 import { AppDatabase } from './db/database';
 import { createAuthenticateMiddleware } from './middleware/authMiddleware';
@@ -18,13 +20,54 @@ export function createApp(db: AppDatabase, customConfig?: Partial<AppConfig>): E
   const config: AppConfig = { ...getConfig(), ...customConfig };
   const app = express();
 
-  app.use(cors({ origin: config.corsOrigin, credentials: true }));
+  // ── Security ──────────────────────────────────────────────────────────────
+  app.use(helmet());
+  app.use(
+    cors({
+      origin: config.corsOrigin,
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+    })
+  );
+
+  // ── Rate limiting ─────────────────────────────────────────────────────────
+  // Login endpoint gets the tightest limit (brute-force protection).
+  // Registration gets a broader limit (10x login) to allow batch test setups.
+  // All other API routes share a generous 500/15-min limit.
+  const loginLimiter = rateLimit({
+    windowMs: config.authRateLimitWindowMs,
+    max: config.loginRateLimitMax,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many requests, please try again later.' },
+  });
+
+  const registerLimiter = rateLimit({
+    windowMs: config.authRateLimitWindowMs,
+    max: config.authRateLimitMax,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many requests, please try again later.' },
+  });
+
+  const apiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 500,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many requests, please try again later.' },
+  });
+
+  // ── Body parsing ──────────────────────────────────────────────────────────
   app.use(express.json());
 
-  app.get('/api/health', (_req, res) => {
+  // ── Health check (public, no rate limit) ──────────────────────────────────
+  app.get('/health', (_req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
   });
 
+  // ── Repositories / Services / Middleware ──────────────────────────────────
   const userRepo = new SqliteUserRepository(db);
   const eventRepo = new SqliteEventRepository(db);
   const bookingRepo = new SqliteBookingRepository(db);
@@ -34,10 +77,12 @@ export function createApp(db: AppDatabase, customConfig?: Partial<AppConfig>): E
   const bookingService = new BookingService(bookingRepo, eventRepo, db);
   const authenticate = createAuthenticateMiddleware(config.jwtSecret);
 
-  app.use('/api/auth', createAuthRouter(authService));
-  app.use('/api/events', createEventRouter(eventService, bookingService, authenticate));
-  app.use('/api/bookings', createBookingRouter(bookingService, authenticate));
+  // ── Routes ────────────────────────────────────────────────────────────────
+  app.use('/api/auth', createAuthRouter(authService, loginLimiter, registerLimiter));
+  app.use('/api/events', apiLimiter, createEventRouter(eventService, bookingService, authenticate));
+  app.use('/api/bookings', apiLimiter, createBookingRouter(bookingService, authenticate));
 
+  // ── Error handler (must be last) ─────────────────────────────────────────
   app.use(errorHandler);
 
   return app;

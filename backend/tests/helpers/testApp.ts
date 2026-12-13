@@ -23,7 +23,14 @@ export function createTestContext(): TestContext {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'event-booking-test-'));
   const dbPath = path.join(tmpDir, 'test.sqlite');
   const db = createDatabase(dbPath);
-  const app = createApp(db, { adminInviteCode: TEST_ADMIN_INVITE_CODE });
+  const app = createApp(db, {
+    adminInviteCode: TEST_ADMIN_INVITE_CODE,
+    // High register limit so concurrency tests (10 users) aren't throttled.
+    authRateLimitMax: 200,
+    // Low login limit so the security test triggers 429 with 20 rapid requests.
+    loginRateLimitMax: 10,
+    authRateLimitWindowMs: 60 * 1000,
+  });
 
   return {
     app,
