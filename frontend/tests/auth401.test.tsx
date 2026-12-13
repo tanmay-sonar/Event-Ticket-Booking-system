@@ -8,7 +8,7 @@
  *
  * The redirect must NOT fire for a failed login attempt (which also returns 401).
  */
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { apiClient } from '../src/api/client';
 

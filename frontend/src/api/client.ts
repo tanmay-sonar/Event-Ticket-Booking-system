@@ -17,6 +17,8 @@ export class ApiError extends Error {
   }
 }
 
+let onUnauthorizedHandler: (() => void) | null = null;
+
 async function request<T>(
   path: string,
   options: RequestInit = {},
@@ -36,6 +38,10 @@ async function request<T>(
     headers,
   });
 
+  if (res.status === 401 && token && onUnauthorizedHandler) {
+    onUnauthorizedHandler();
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const message = typeof data?.error === 'string' ? data.error : `Request failed (${res.status})`;
@@ -46,6 +52,10 @@ async function request<T>(
 }
 
 export const apiClient = {
+  setOnUnauthorized(handler: (() => void) | null) {
+    onUnauthorizedHandler = handler;
+  },
+
   register(payload: { name: string; email: string; password: string; adminCode?: string }) {
     return request<AuthResponse>('/auth/register', {
       method: 'POST',

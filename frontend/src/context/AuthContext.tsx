@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { apiClient } from '../api/client';
 import { User } from '../types';
 
@@ -62,6 +62,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(() => {
     persist({ token: null, user: null });
   }, [persist]);
+
+  useEffect(() => {
+    apiClient.setOnUnauthorized(logout);
+    return () => {
+      apiClient.setOnUnauthorized(null);
+    };
+  }, [logout]);
 
   return (
     <AuthContext.Provider
